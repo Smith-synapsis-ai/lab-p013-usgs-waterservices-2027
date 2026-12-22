@@ -6,6 +6,10 @@ This repository has a page for each package that we read: does its current relea
 
 - **[The table of packages](https://smith-synapsis-ai.github.io/lab-p013-usgs-waterservices-2027/)**
 - **[Old and new functions](https://smith-synapsis-ai.github.io/lab-p013-usgs-waterservices-2027/functions/)** of `dataRetrieval` (R) and `dataretrieval` (Python). If `readNWISdv()` stops with an error, or `from dataretrieval import nwis` raises `ImportError`, start there: both libraries have already switched the old functions off.
+- **The exact error messages**, with the reason, the stopgap and the new function:
+  - R: [NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily.](https://smith-synapsis-ai.github.io/lab-p013-usgs-waterservices-2027/errors/nwis-servers-will-be-taken-offline/)
+  - R: [could not find function "readNWISgwl"](https://smith-synapsis-ai.github.io/lab-p013-usgs-waterservices-2027/errors/could-not-find-function-readnwis/) (also readNWISmeas, readNWISqw, readNWISuse)
+  - Python: [ImportError: The dataretrieval.nwis module has been removed](https://smith-synapsis-ai.github.io/lab-p013-usgs-waterservices-2027/errors/dataretrieval-nwis-module-has-been-removed/)
 
 To scan your own code, use [ws-sunset](https://github.com/bonyohana/ws-sunset), a tool by another author.
 
@@ -97,6 +101,7 @@ The states come from reading the released code, not from running it. In most pac
 
 - `data/packages/`: one JSON file per package, with the release, the lines, the grade and the suggested replacement
 - `data/functions.json`: the old functions of both USGS libraries and their replacements
+- `data/errors.json`: the error texts, copied from the released code, with file and line
 - `data/timeline.json`: the dates, quoted from USGS
 - `tools/refresh.py`: once a day, looks for new releases on CRAN and PyPI and checks their code for the old calls. It reads the archives as text; it installs and runs nothing
 - `site/build_pages.py`: builds the pages

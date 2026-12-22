@@ -1,0 +1,137 @@
+{
+ "read": "2026-12-22",
+ "r_stop": {
+  "package": "dataRetrieval",
+  "versions": [
+   "2.7.27",
+   "2.7.28"
+  ],
+  "messages": [
+   {
+    "function": "readNWISdv",
+    "file": "R/readNWISdv.R",
+    "line": 86,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "readNWISuv",
+    "file": "R/readNWISunit.R",
+    "line": 104,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISuv to read_waterdata_continuous.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "readNWISsite",
+    "file": "R/readNWISsite.R",
+    "line": 105,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISsite to read_waterdata_monitoring_location\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "readNWISdata",
+    "file": "R/readNWISdata.R",
+    "line": 176,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update to read_waterdata functions.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "whatNWISdata",
+    "file": "R/whatNWISdata.R",
+    "line": 163,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update whatNWISdata to read_waterdata_combined_meta\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "whatNWISsites",
+    "file": "R/whatNWISsites.R",
+    "line": 134,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update whatNWISsites to read_waterdata_monitoring_location.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "readNWISstat",
+    "file": "R/readNWISunit.R",
+    "line": 472,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISstat to read_waterdata_stats_por\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "waterservices"
+   },
+   {
+    "function": "readNWISpeak",
+    "file": "R/readNWISunit.R",
+    "line": 247,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_peaks.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "peaks"
+   },
+   {
+    "function": "readNWISrating",
+    "file": "R/readNWISunit.R",
+    "line": 339,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISrating to read_waterdata_ratings.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "ratings"
+   },
+   {
+    "function": "readNWISpCode",
+    "file": "R/readNWISpCode.R",
+    "line": 128,
+    "text": "NWIS servers will be taken offline February 22nd, 2027. Update readNWISpCode to read_waterdata_parameter_codes.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html",
+    "ends": "help"
+   }
+  ]
+ },
+ "python": {
+  "package": "dataretrieval",
+  "version": "1.5.0",
+  "file": "dataretrieval/__init__.py",
+  "line": 95,
+  "text": "The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"",
+  "raised": [
+   {
+    "code": "from dataretrieval import nwis",
+    "type": "ImportError"
+   },
+   {
+    "code": "import dataretrieval.nwis as nwis",
+    "type": "ImportError"
+   },
+   {
+    "code": "from dataretrieval.nwis import get_dv",
+    "type": "ImportError"
+   },
+   {
+    "code": "import dataretrieval\ndataretrieval.nwis.get_dv(...)",
+    "type": "AttributeError"
+   }
+  ]
+ },
+ "r_removed": [
+  {
+   "function": "readNWISgwl",
+   "last": "2.7.22",
+   "gone": "2.7.23",
+   "gone_date": "2026-03-10",
+   "news": "Removed readNWISgwl, readNWISmeas, and readNGWMN as services have been turned off"
+  },
+  {
+   "function": "readNWISmeas",
+   "last": "2.7.22",
+   "gone": "2.7.23",
+   "gone_date": "2026-03-10",
+   "news": "Removed readNWISgwl, readNWISmeas, and readNGWMN as services have been turned off"
+  },
+  {
+   "function": "readNWISqw",
+   "last": "2.7.16",
+   "gone": "2.7.17",
+   "gone_date": "2024-10-31",
+   "news": "Removed the function \"readNWISqw\" since the underlying data was removed."
+  },
+  {
+   "function": "readNWISuse",
+   "last": "2.7.26",
+   "gone": "2.7.27",
+   "gone_date": "2026-10-14",
+   "news": ""
+  }
+ ]
+}

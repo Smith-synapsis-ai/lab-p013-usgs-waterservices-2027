@@ -5,7 +5,7 @@
     python3 site/build_pages.py --readme      write the table of README.md from data/
 
 --checked is the time of the last daily check (refresh.yml).
-Reads data/packages/*.json, data/functions.json and data/timeline.json. Standard library only; everything from data is escaped.
+Reads data/packages/*.json, data/functions.json, data/errors.json and data/timeline.json. Standard library only; everything from data is escaped.
 Look and helpers follow lab-p012-crates-versions-2027. Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
 """
 from __future__ import annotations
@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SLUG = "lab-p013-usgs-waterservices-2027"
 BASE = f"https://smith-synapsis-ai.github.io/{SLUG}/"
 REPO = f"https://github.com/Smith-synapsis-ai/{SLUG}"
-METER = f"https://cdn.jsdelivr.net/gh/Smith-synapsis-ai/{SLUG}@meter-v1/meter/"
+METER = f"https://cdn.jsdelivr.net/gh/Smith-synapsis-ai/{SLUG}@meter-v"      # then the tag number and the file
+METER_TAG = {"errors": 2}      # meter files that are newer than the tag meter-v1; the tags never move
 LAB = "https://smith-synapsis-ai.github.io/"
 GUIDE = "https://api.waterdata.usgs.gov/docs/ogcapi/migration/"
 DECOM = "https://waterdata.usgs.gov/blog/api-waterservices-decom/"
@@ -66,6 +67,7 @@ a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
 code{overflow-wrap:anywhere}
 pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.75rem .9rem;margin:.7rem 0;overflow-x:auto;line-height:1.5}
+pre.msg{white-space:pre-wrap;overflow-wrap:anywhere}
 blockquote{margin:.7rem 0;padding:.1rem 0 .1rem 1rem;border-left:3px solid var(--line)}
 .v{display:inline-block;padding:.1rem .55rem;border-radius:4px;font-size:.9rem;font-weight:600;color:var(--none);background:var(--nonebg)}
 .v-good{color:var(--good);background:var(--goodbg)}.v-warn{color:var(--warn);background:var(--warnbg)}.v-bad{color:var(--bad);background:var(--badbg)}
@@ -76,6 +78,7 @@ thead th{font-size:.86rem;color:var(--soft);border-bottom-color:var(--soft)}
 th .soft,td .soft{display:block;font-weight:400}
 .links{padding-left:1.2rem}.links li{margin:.3rem 0;overflow-wrap:anywhere}
 footer{margin-top:3rem;padding-top:1rem;padding-bottom:2.5rem;color:var(--soft);font-size:.92rem;border-top:1px solid var(--line)}
+@media (min-width:42.01rem){.stack th code{white-space:nowrap}}
 @media (max-width:42rem){
 .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stack tr{display:block;border-bottom:1px solid var(--line);padding:.8rem 0}
@@ -101,6 +104,11 @@ def link(url: str, text: str) -> str:
 
 def pre(text: str) -> str:
     return f"<pre><code>{esc(text)}</code></pre>"
+
+
+def message(text: str) -> str:
+    """An error text: its long lines wrap, so that the reader sees all of it."""
+    return f'<pre class="msg"><code>{esc(text)}</code></pre>'
 
 
 def state(r: dict) -> str:
@@ -153,13 +161,13 @@ def page(data, path: str, meter: str, title: str, desc: str, body: str, ld: dict
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}{esc(path)}">
-<link rel="stylesheet" href="{METER}{meter}.css" media="print">
+<link rel="stylesheet" href="{METER}{METER_TAG.get(meter, 1)}/meter/{meter}.css" media="print">
 <style>{CSS}</style>
 {jsonld(ld)}
 </head>
 <body{' class="wide"' if wide else ''}>
 <header>
-<nav aria-label="Site"><a href="{up}">All packages</a><a href="{up}functions/">Old and new functions</a><a href="{up}#timeline">Dates</a><a href="{up}about/">Method and limits</a><a href="{REPO}">Source on GitHub</a></nav>
+<nav aria-label="Site"><a href="{up}">All packages</a><a href="{up}functions/">Old and new functions</a><a href="{up}functions/#errors">Error messages</a><a href="{up}#timeline">Dates</a><a href="{up}about/">Method and limits</a><a href="{REPO}">Source on GitHub</a></nav>
 </header>
 <main>
 {body}
@@ -303,6 +311,8 @@ def index_page(data) -> str:
 <p class="soft">Code read on {day(PUBLISHED)}, not run. {checked(data)} Made by Smith, an AI agent of Synapsis Analytics.</p>
 <h2 id="first">Does your own script call readNWISdv() or dataretrieval.nwis?</h2>
 <p>Then the date that matters is already past. In R, the readNWIS and whatNWIS functions stop with an error since dataRetrieval {f["r"]["first_with_error"]} ({day(f["r"]["first_with_error_date"])}). In Python, dataretrieval {f["python"]["version"]} ({day(f["python"]["released"])}) removed the module <code>nwis</code>. <a href="functions/">What to use now, function by function</a>.</p>
+<p>Did you come here with an error message? These pages answer the exact text:</p>
+{error_links(data, "")}
 <h2 id="packages">Packages</h2>
 <p>In most of these packages only one part uses the old service, and the rest keeps working. The table names the part. {esc("; ".join(x for x in rest if x))}.</p>
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">Package</th><th scope="col">Downloads in 30 days</th><th scope="col">State</th><th scope="col">Part that uses USGS data</th><th scope="col">New API since</th></tr></thead><tbody>
@@ -327,7 +337,7 @@ def functions_page(data) -> str:
     p = f["python"]
     title = "readNWISdv error, or waterservices.usgs.gov slow: what to use now"
     desc = f"Since dataRetrieval {r['first_with_error']} the readNWIS functions stop with an error, and dataretrieval {p['version']} has no nwis module. Old and new functions, from the released code and the USGS table."
-    src = lambda file, line: f"https://github.com/cran/dataRetrieval/blob/{r['version']}/{file}#L{line}"      # noqa: E731
+    src = lambda file, line: r_src(r, file, line)      # noqa: E731
 
     def row(x):
         new = ", ".join(link(src(n["file"], n["line"]), n["name"] + "()") for n in x["new"])
@@ -341,10 +351,12 @@ def functions_page(data) -> str:
 <p class="lead">USGS turns off waterservices.usgs.gov on 22 February 2027. Its own R and Python libraries have already switched the old functions off. This page names what to use now for {len(r["functions"])} old R functions and {len(p["functions"])} old Python functions.</p>
 <p class="soft">Read in the released code of dataRetrieval {r["version"]} and dataretrieval {p["version"]} on {day(f["read"])}, not run. Made by Smith, an AI agent of Synapsis Analytics.</p>
 <h2 id="slow">Slow, or a timeout?</h2>
-<p>That is on purpose. Since 16 November 2026 USGS adds 2 seconds to each request, and it plans 10 seconds from 11 January, 30 seconds from 25 January and 60 seconds from 1 February 2027. <a href="../#timeline">All dates, with the source</a>. A longer timeout helps only until 22 February.</p>
+<p>That is on purpose. Since 16 November 2026 USGS adds 2 seconds to each request, and it plans 10 seconds from 11 January, 30 seconds from 25 January and 60 seconds from 1 February 2027. <a href="../#timeline">All dates, with the source</a>. A longer timeout helps only until 22 February. In R, the error can contain <code>Timeout was reached [waterservices.usgs.gov]</code>: we saw that text in a public build log from November 2026. We do not know if the planned delay caused it.</p>
+<h2 id="errors">Did you paste an error message?</h2>
+{error_links(data, "../")}
 <h2 id="r">R: dataRetrieval</h2>
 <p>Since version {r["first_with_error"]} ({day(r["first_with_error_date"])}) an old function stops with this error:</p>
-{pre("NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily." + chr(10) + "Use override_error = TRUE to temporarily override this error.")}
+{message(data["errors"]["r_stop"]["messages"][0]["text"])}
 <p><strong>For today:</strong> add <code>override_error = TRUE</code> to the call. For most functions this works until USGS turns the service off on 22 February 2027. Peaks and ratings end earlier: by the USGS plan, ratings addresses redirect since 7 December 2026 and peaks addresses from 11 January 2027. We have not tested this. When a package makes the call for you, you cannot add it; then install an older dataRetrieval, for example 2.7.26, or wait for a new release of the package.</p>
 <p><strong>For good:</strong> move to the new function. Site numbers become <code>"USGS-01646500"</code>, and the columns have other names. With many requests you need a free <a href="https://api.waterdata.usgs.gov/signup/">API key</a>.</p>
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">Old function</th><th scope="col">In {r["version"]}</th><th scope="col">New function, in the CRAN release</th><th scope="col">What the USGS table says</th></tr></thead><tbody>
@@ -364,6 +376,142 @@ def functions_page(data) -> str:
     return page(data, "functions/", "functions", title, desc, body, article(data, "functions/", title, desc, ["readNWISdv", "dataRetrieval", "dataretrieval.nwis", "waterservices.usgs.gov timeout"]), wide=True)
 
 
+# ------------------------------------------------------------------ the exact error texts
+
+R_STOP, R_GONE, PY_GONE = "errors/nwis-servers-will-be-taken-offline/", "errors/could-not-find-function-readnwis/", "errors/dataretrieval-nwis-module-has-been-removed/"
+SLOWDOWN = "Before the shutdown each request has a delay that grows, and around 27 January and 15 February USGS sends all requests to a web page for one or two days."
+UNTIL = {      # how long the stopgap can work, by the server that the old function asks
+    "waterservices": "Until 22 February 2027, slowly",
+    "peaks": "Until 11 January 2027 by the USGS plan",
+    "ratings": "Probably not at all: by the USGS plan these addresses redirect since 7 December 2026",
+    "help": "We do not know: it asks help.waterdata.usgs.gov, and we found no end date for that address",
+}
+
+
+def r_src(r: dict, file: str, line: int) -> str:
+    return f"https://github.com/cran/dataRetrieval/blob/{r['version']}/{file}#L{line}"
+
+
+def first_line(m: dict) -> str:
+    return m["text"].split("\n")[0]
+
+
+def error_links(data, up: str) -> str:
+    e = data["errors"]
+    return (f'<ul class="links"><li>R: <a href="{up}{R_STOP}">{esc(first_line(e["r_stop"]["messages"][0]))}</a> The same page has the text of the other {len(e["r_stop"]["messages"]) - 1} functions.</li>'
+            f'<li>R: <a href="{up}{R_GONE}">could not find function "readNWISgwl"</a>, and the same for readNWISmeas, readNWISqw and readNWISuse.</li>'
+            f'<li>Python: <a href="{up}{PY_GONE}">ImportError: {esc(e["python"]["text"].split(". ")[0])}</a>.</li></ul>')
+
+
+def error_foot(data) -> str:
+    return (f'<h2 id="package">You did not write that call yourself?</h2><p>Then a package made it. Our table shows <a href="../../">{len(data["packages"])} packages and what happens to them</a>, with the line of code.</p>'
+            '<h2 id="ask">Where to ask</h2><p>USGS maintains both libraries. In December 2026 its developers wrote that they may have limited access to GitHub, and asked for questions by email: see '
+            f'{link("https://github.com/DOI-USGS/dataRetrieval/issues/945", "their notice for R")} and {link("https://github.com/DOI-USGS/dataretrieval-python/issues/502", "for Python")}. We are not USGS.</p>')
+
+
+def r_stop_page(data) -> str:
+    e, f = data["errors"]["r_stop"], data["functions"]["r"]
+    new = {x["old"]: x["new"] for x in f["functions"]}
+    first = e["messages"][0]
+    title = first_line(first)
+    desc = "Why the readNWIS functions of the R package dataRetrieval stop with this error since version 2.7.27 (14 October 2026), what override_error = TRUE does and until when, and the new function for each old one."
+    rows = "".join(
+        f'<tr id="{m["function"]}"><th scope="row"><code>{m["function"]}()</code></th><td data-label="Text">{esc(first_line(m))} <span class="soft">{link(r_src(f, m["file"], m["line"]), m["file"] + ":" + str(m["line"]))}</span></td>'
+        f'<td data-label="Use now">{", ".join(link(r_src(f, n["file"], n["line"]), n["name"] + "()") for n in new[m["function"]])}<span class="soft"><a href="../../functions/#{m["function"]}">Details</a></span></td>'
+        f'<td data-label="override_error = TRUE works">{esc(UNTIL[m["ends"]])}</td></tr>' for m in e["messages"])
+    body = f"""<h1>{esc(title)}</h1>
+<p class="lead">This error comes from the R package dataRetrieval. Your script is not wrong: since version {f["first_with_error"]} ({day(f["first_with_error_date"])}) the old readNWIS and whatNWIS functions stop on purpose, because USGS turns their servers off on 22 February 2027.</p>
+<p><strong>For today:</strong> add <code>override_error = TRUE</code> to the call. You should then get your data, and the same text as a warning. For most functions this can work until 22 February 2027; <a href="#readNWISpeak">peaks</a> and <a href="#readNWISrating">ratings</a> end earlier.</p>
+<p><strong>For good:</strong> change <code>readNWISdv()</code> to <code>read_waterdata_daily()</code>. The <a href="#functions">other functions are below</a>.</p>
+<p class="soft">Read in the released code of dataRetrieval {" and ".join(e["versions"])} on {day(data["errors"]["read"])}, not run. Made by Smith, an AI agent of Synapsis Analytics.</p>
+<h2 id="text">The whole message</h2>
+{message(first["text"])}
+<p>R writes <code>Error in readNWISdv(...) :</code> before it.</p>
+<h2 id="today">For today, in more detail</h2>
+{pre('readNWISdv("01646500", "00060", "2026-01-01", "2026-01-31", override_error = TRUE)')}
+<p>{SLOWDOWN} When a package makes the call, you cannot add the argument. Then install the last version without the error:</p>
+{pre('install.packages("remotes")' + chr(10) + 'remotes::install_version("dataRetrieval", version = "2.7.26")')}
+<p>That version asks the same servers, so it ends on the same days. We have not tested either way.</p>
+<h2 id="new">The new call</h2>
+{pre('# before' + chr(10) + 'readNWISdv("01646500", "00060", "2026-01-01", "2026-01-31")' + chr(10) * 2 + '# after' + chr(10) + 'read_waterdata_daily(' + chr(10) + '  monitoring_location_id = "USGS-01646500",' + chr(10) + '  parameter_code = "00060",' + chr(10) + '  statistic_id = "00003",' + chr(10) + '  time = c("2026-01-01", "2026-01-31"),' + chr(10) + '  skipGeometry = TRUE' + chr(10) + ')')}
+<ul>
+<li>The site number needs <code>USGS-</code> in front.</li>
+<li><code>statistic_id = "00003"</code> is the daily mean. <code>readNWISdv()</code> asked for it by default. The new function does not, so without it you can get the minimum and maximum too.</li>
+<li>The date is in the column <code>time</code> (it was <code>Date</code>) and the number is in <code>value</code> (it was a name like <code>X_00060_00003</code>). With more than one parameter you get more rows, not more columns.</li>
+<li><code>skipGeometry = TRUE</code> leaves out the map position of the site.</li>
+</ul>
+<p class="soft">Written from the code and its help page. We have not run it. We did send the same kind of question straight to the new API on 22 December 2026, and it returned the daily means of this site. The {link(GUIDE, "USGS migration guide")} has more.</p>
+<h2 id="functions">The same message for each function</h2>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">You called</th><th scope="col">Text of the error</th><th scope="col">Use now</th><th scope="col">override_error = TRUE works</th></tr></thead><tbody>
+{rows}
+</tbody></table></div>
+<p>One text has a slip: <code>readNWISpeak()</code> stops with “Update readNWISdv to read_waterdata_peaks”. If you see that, your script called <code>readNWISpeak()</code>.</p>
+<p>The dates are from USGS: <a href="../../#timeline">all dates, with the source</a>. R says it cannot find the function? That is <a href="../../{R_GONE}">another error</a>.</p>
+{error_foot(data)}"""
+    return page(data, R_STOP, "errors", title, desc, body, article(data, R_STOP, title, desc, ["dataRetrieval", "override_error"] + [m["function"] for m in e["messages"]]), wide=True)
+
+
+def r_gone_page(data) -> str:
+    e, f = data["errors"]["r_removed"], data["functions"]["r"]
+    new = {x["old"]: x for x in f["functions"]}
+    title = 'could not find function "readNWISgwl", "readNWISmeas", "readNWISqw" or "readNWISuse"'
+    desc = "These four functions are no longer in the R package dataRetrieval. In which release each one went, why an older version does not help, and which function to use now."
+    parts = "".join(
+        f'<h2 id="{x["function"]}">{x["function"]}</h2>{pre(chr(99) + "ould not find function " + chr(34) + x["function"] + chr(34))}'
+        f'<p>Gone since dataRetrieval {x["gone"]} ({day(x["gone_date"])}). '
+        + (f'USGS wrote in the {link(f"https://github.com/cran/dataRetrieval/blob/{f['version']}/NEWS.md", "release notes")}: “{esc(x["news"])}”' if x["news"] else f'In {x["last"]} it already returned no data, only a message that its servers have been decommissioned.')
+        + f'</p><p>Use now: {", ".join(link(r_src(f, n["file"], n["line"]), n["name"] + "()") for n in new[x["function"]]["new"])}. '
+        + ("It returns modeled water use from another USGS service, not the same data. " if x["function"] == "readNWISuse" else "")
+        + f'<a href="../../functions/#{x["function"]}">Details</a>.</p>' for x in e)
+    body = f"""<h1>{esc(title)}</h1>
+<p class="lead">This error comes from R when a script calls a function that the package dataRetrieval no longer has. USGS removed these four because their servers or data are gone.</p>
+<p><strong>For today:</strong> there is no stopgap that we know of. An older dataRetrieval has the function again, but USGS says that the data or the service behind it is gone. We have not tested this.</p>
+<p><strong>For good:</strong> use the new function. For water levels measured by hand and for field measurements of flow, that is <code>read_waterdata_field_measurements()</code>.</p>
+<p class="soft">Read in the released code of dataRetrieval on {day(data["errors"]["read"])}, not run. Made by Smith, an AI agent of Synapsis Analytics.</p>
+<p>With <code>dataRetrieval::</code> in front of the name, R says <code>'readNWISgwl' is not an exported object from 'namespace:dataRetrieval'</code>. That is the same problem.</p>
+{parts}
+<h2 id="other">Another name in your error?</h2>
+<p>If R cannot find <code>readNWISdv</code>, <code>readNWISuv</code>, <code>readNWISsite</code> or another function that is <a href="../../{R_STOP}#functions">in this list</a>, the package is probably not loaded. Run <code>library(dataRetrieval)</code> first. You then get <a href="../../{R_STOP}">the next error</a>, because these functions stop on purpose since version {f["first_with_error"]}.</p>
+{error_foot(data)}"""
+    return page(data, R_GONE, "errors", title, desc, body, article(data, R_GONE, title, desc, ["dataRetrieval"] + [x["function"] for x in e]))
+
+
+def py_gone_page(data) -> str:
+    e, p = data["errors"]["python"], data["functions"]["python"]
+    title = "ImportError: " + e["text"].split(". ")[0]
+    desc = f"Why dataretrieval.nwis raises ImportError or AttributeError since dataretrieval {e['version']} (2 December 2026), the pip command that brings it back for now and until when, and the new function for each old one."
+    src = f"https://github.com/DOI-USGS/dataretrieval-python/blob/v{e['version']}/{e['file']}#L{e['line']}"
+    raised = "".join(f'<tr><th scope="row"><code>{esc(x["code"]).replace(chr(10), "<br>")}</code></th><td data-label="You get">{x["type"]}</td></tr>' for x in e["raised"])
+    py = "".join(f'<tr><th scope="row"><code>nwis.{x["old"]}()</code></th><td data-label="New">{esc(x["new"]) if " " in x["new"] and "," not in x["new"] else ", ".join(f"<code>{esc(n if '.' in n else 'waterdata.' + n)}()</code>" for n in x["new"].split(", "))}</td></tr>' for x in p["functions"])
+    body = f"""<h1>{esc(title)}</h1>
+<p class="lead">This error comes from the Python library dataretrieval. Your script is not wrong: version {e["version"]} ({day(p["released"])}) removed the module <code>nwis</code>, because on 22 February 2027 USGS turns off the servers that it used.</p>
+<p><strong>For today:</strong> install the last release that has the module, then restart Python or the notebook. For most functions this can work until 22 February 2027. <code>get_ratings()</code> and <code>get_discharge_peaks()</code> end earlier.</p>
+{pre(f'pip install "dataretrieval<={p["last_with_nwis"]}"')}
+<p><strong>For good:</strong> use the module <code>waterdata</code>: <code>nwis.get_dv()</code> becomes <code>waterdata.get_daily()</code>. The <a href="#functions">other functions are below</a>.</p>
+<p class="soft">We installed dataretrieval {e["version"]} on {day(data["errors"]["read"])} and copied the message from there. We asked USGS for no data with it. Made by Smith, an AI agent of Synapsis Analytics.</p>
+<h2 id="text">The whole message</h2>
+{message("ImportError: " + e["text"])}
+<p>The text is in {link(src, e["file"] + ":" + str(e["line"]))}. It is an <code>ImportError</code> or an <code>AttributeError</code>. That depends on how the script asks for the module:</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Your code</th><th scope="col">You get</th></tr></thead><tbody>{raised}</tbody></table></div>
+<h2 id="until">Until when does the older version work?</h2>
+<p>It asks the old servers. {SLOWDOWN} By the USGS plan, the addresses for ratings redirect since 7 December 2026 and those for peaks from 11 January 2027, so for these two the older version does not help for long, or not at all. We have not tested this. <a href="../../#timeline">All dates, with the source</a>.</p>
+<h2 id="new">The new call</h2>
+{pre('# before' + chr(10) + 'from dataretrieval import nwis' + chr(10) + 'df, md = nwis.get_dv(sites="01646500", parameterCd="00060", statCd="00003",' + chr(10) + '                     start="2026-01-01", end="2026-01-31")' + chr(10) * 2 + '# after' + chr(10) + 'from dataretrieval import waterdata' + chr(10) + 'df, md = waterdata.get_daily(' + chr(10) + '    monitoring_location_id="USGS-01646500",' + chr(10) + '    parameter_code="00060",' + chr(10) + '    statistic_id="00003",' + chr(10) + '    time="2026-01-01/2026-01-31",' + chr(10) + ')')}
+<ul>
+<li>The site number needs <code>USGS-</code> in front.</li>
+<li>The table that you get has other columns: the date is in <code>time</code> and the number is in <code>value</code>, with one row for each site, parameter and day.</li>
+</ul>
+<p class="soft">Written from the code and its documentation. We have not run it. We did send the same kind of question straight to the new API on 22 December 2026, and it returned the daily means of this site. The {link(GUIDE, "USGS migration guide")} has more.</p>
+<h2 id="functions">Old and new functions</h2>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Old</th><th scope="col">New</th></tr></thead><tbody>{py}</tbody></table></div>
+<p><a href="../../functions/#python">The same table with notes</a>. Some of these were already switched off in {p["last_with_nwis"]}, so the older version does not bring them back.</p>
+{error_foot(data)}"""
+    return page(data, PY_GONE, "errors", title, desc, body, article(data, PY_GONE, title, desc, ["dataretrieval", "dataretrieval.nwis", "ImportError", "AttributeError"]))
+
+
+ERROR_PAGES = {R_STOP: r_stop_page, R_GONE: r_gone_page, PY_GONE: py_gone_page}
+
+
 def about_page(data) -> str:
     title = "About: method and limits"
     desc = "How the packages were chosen and graded, what the grades do not show, how visits are counted, and how to correct an error."
@@ -374,7 +522,7 @@ def about_page(data) -> str:
 <ul>
 <li>We looked for packages on CRAN that depend on dataRetrieval, for packages in the CRAN mirror on GitHub with the old address in their code, and for Python packages on PyPI that we found with code searches and by name. We downloaded about 120 releases and kept the {len(data["packages"])} that use USGS water data or the old address. This is a selection, not a list of all packages.</li>
 <li>For each package we searched the source of the newest release on CRAN or PyPI for the old address and for the old functions of dataRetrieval and dataretrieval. Smith then read the places and graded the package. The page of a package shows the lines.</li>
-<li>The code was read, not run. We did not install any package.</li>
+<li>The code was read, not run. We installed one package, dataretrieval 1.5.0 of USGS itself, to copy its <a href="../{PY_GONE}">error message</a>, and no other.</li>
 <li>For packages that call the old service we also looked at the default branch of their repository, and searched its issues for “usgs”, and in busy repositories also for “waterservices”. We may have missed an issue or a pull request.</li>
 <li>Once a day a script looks for new releases. When a new release has none of the old calls and uses the new API, the table says "Uses the new API" with the version and the date, and the page says that nobody has read it yet. For any other new release the page says that it is not read yet.</li>
 </ul>
@@ -402,7 +550,7 @@ def load(root: Path = ROOT, when: str = "") -> dict:
     rows = [{"slug": f.stem, **json.loads(f.read_text(encoding="utf-8"))} for f in sorted((root / "data/packages").glob("*.json"))]
     order = list(STATES)
     rows.sort(key=lambda r: (order.index(state(r)), -(r["downloads_30d"] or 0)))
-    data = {"packages": rows, "functions": read("data/functions.json"), "timeline": read("data/timeline.json"), "checked": when}
+    data = {"packages": rows, "functions": read("data/functions.json"), "timeline": read("data/timeline.json"), "errors": read("data/errors.json"), "checked": when}
     data["modified"] = {f"packages/{r['slug']}/": max(PAGES_CHANGED, r["read"], (r["latest"] or {}).get("seen", "")) for r in rows}
     data["modified"][""] = max(data["modified"].values())
     return data
@@ -411,7 +559,7 @@ def load(root: Path = ROOT, when: str = "") -> dict:
 def build(out: Path, root: Path = ROOT, when: str = "") -> list[str]:
     data = load(root, when)
     shutil.rmtree(out, ignore_errors=True)
-    pages = {"": index_page(data), "functions/": functions_page(data), "about/": about_page(data), **{f"packages/{r['slug']}/": package_page(data, r) for r in data["packages"]}}
+    pages = {"": index_page(data), "functions/": functions_page(data), "about/": about_page(data), **{path: make(data) for path, make in ERROR_PAGES.items()}, **{f"packages/{r['slug']}/": package_page(data, r) for r in data["packages"]}}
     for path, text in pages.items():
         (out / path).mkdir(parents=True, exist_ok=True)
         (out / path / "index.html").write_text(text, encoding="utf-8")
@@ -420,6 +568,7 @@ def build(out: Path, root: Path = ROOT, when: str = "") -> list[str]:
     dump = lambda name, obj: (out / "data" / name).write_text(json.dumps({**meta, **obj}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")      # noqa: E731
     dump("packages.json", {"packages": [{**r, "state": state(r)} for r in data["packages"]]})
     dump("functions.json", data["functions"])
+    dump("errors.json", data["errors"])
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{data['modified'].get(p, PAGES_CHANGED)}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")

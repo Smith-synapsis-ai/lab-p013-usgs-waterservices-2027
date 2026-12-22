@@ -1,4 +1,5 @@
 """The built site: links, counts, escaping, and what each page must say."""
+import html
 import json
 import re
 import sys
@@ -36,7 +37,7 @@ def test_pages_and_links(site):
 
 def test_meter_files_exist():
     src = (ROOT / "site/build_pages.py").read_text()
-    for m in ("home", "package", "functions", "about"):
+    for m in ("home", "package", "functions", "about", "errors"):
         assert (ROOT / "meter" / f"{m}.css").exists() and f'"{m}"' in src
 
 
@@ -140,3 +141,52 @@ def test_function_map_has_the_late_additions(site):
     for s in ('id="readNWISuse"', "read_wateruse()", "<code>nwdc.get_wateruse()</code>", "nwis.query_waterservices()", "nwis.query_waterdata()", "14 old R functions and 15 old Python functions"):
         assert s in text, s
     assert "waterdata.nwdc" not in text
+
+
+def shown(text: str) -> str:
+    """The words of a page as a reader sees them."""
+    return html.unescape(re.sub(r"<[^>]+>", "", text.split("<main>")[1].split("</main>")[0]))
+
+
+def test_error_pages_have_the_exact_texts(site):
+    """People paste the whole message, so each one must be on its page word for word, and in the title."""
+    out, pages = site
+    e = json.loads((ROOT / "data/errors.json").read_text())
+    read = lambda p: (out / p / "index.html").read_text()      # noqa: E731
+    title = lambda p: html.unescape(re.search("<title>(.*)</title>", read(p))[1])      # noqa: E731
+    r = shown(read(b.R_STOP))
+    assert len(e["r_stop"]["messages"]) == 10
+    for m in e["r_stop"]["messages"]:
+        assert m["text"].split("\n")[0] in r and m["text"].endswith(e["r_stop"]["messages"][0]["text"].split("\n", 1)[1]), m["function"]
+        assert f'id="{m["function"]}"' in read(b.R_STOP) and f"{m['file']}:{m['line']}" in r
+    assert e["r_stop"]["messages"][0]["text"] in r and e["r_stop"]["messages"][0]["text"] in shown(read("functions/"))
+    assert title(b.R_STOP) == "NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily."
+    py = shown(read(b.PY_GONE))
+    assert "ImportError: " + e["python"]["text"] in py and "AttributeError" in py
+    assert title(b.PY_GONE) == "ImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints"
+    for x in e["r_removed"]:
+        assert f'could not find function "{x["function"]}"' in shown(read(b.R_GONE)) and x["function"] in title(b.R_GONE)
+
+
+def test_error_pages_do_not_promise_too_much(site):
+    """The stopgaps do not save peaks and ratings, and the pages say what was not tested."""
+    out, _ = site
+    for p in b.ERROR_PAGES:
+        text = shown((out / p / "index.html").read_text())
+        assert "have not tested" in text and "Smith, an AI agent of Synapsis Analytics" in text, p
+    r, py = ((out / p / "index.html").read_text() for p in (b.R_STOP, b.PY_GONE))
+    for f, day in (("readNWISpeak", "11 January 2027"), ("readNWISrating", "7 December 2026")):
+        assert day in r.split(f'<tr id="{f}">')[1].split("</tr>")[0], f
+    assert "11 January 2027" in shown(py) and "7 December 2026" in shown(py) and "end earlier" in shown(py) and "end earlier" in shown(r)
+
+
+def test_error_pages_are_linked(site):
+    out, _ = site
+    for page, up in (("", ""), ("functions/", "../")):
+        text = (out / page / "index.html").read_text()
+        for p in b.ERROR_PAGES:
+            assert f'href="{up}{p}"' in text, (page, p)
+    for p in b.ERROR_PAGES:
+        assert f"{b.BASE}{p}</loc>" in (out / "sitemap.xml").read_text() and p in (ROOT / "README.md").read_text()
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', (out / p / "index.html").read_text(), re.S)[1])
+        assert ld["@type"] == "TechArticle" and ld["url"] == b.BASE + p
