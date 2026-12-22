@@ -16,9 +16,10 @@
  "via": null,
  "summary": "The server asks the old service for current values, daily values, sites and statistics, and an NWISWeb page for annual peaks.",
  "fix": "Use the collections of api.waterdata.usgs.gov.",
- "note": "",
+ "note": "Annual peaks end earlier. They come from NWISWeb, the old USGS website, and USGS plans to redirect its peaks addresses from 11 January 2027. We have not tested this.",
  "timeout": {
   "seconds": 30,
+  "kind": "fixed",
   "file": "src/usgs_mcp/client.py",
   "line": 97,
   "text": "timeout=30.0,"
@@ -39,6 +40,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "b6023b4",
   "date": "2026-11-24",
   "state": "same"

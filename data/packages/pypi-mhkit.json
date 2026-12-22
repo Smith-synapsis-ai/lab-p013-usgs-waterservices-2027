@@ -19,6 +19,7 @@
  "note": "",
  "timeout": {
   "seconds": 30,
+  "kind": "default",
   "file": "mhkit/river/io/usgs.py",
   "line": 144,
   "text": "timeout = options.get(\"timeout\", 30)  # 30 seconds default timeout"
@@ -50,6 +51,7 @@
   }
  ],
  "dev": {
+  "branch": null,
   "commit": "6bad8fe",
   "date": "2026-08-07",
   "state": "same"

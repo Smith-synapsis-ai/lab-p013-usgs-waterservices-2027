@@ -14,7 +14,7 @@
  "when": null,
  "where": "the library itself",
  "via": null,
- "summary": "The new read_waterdata functions are in the release. The old readNWIS and whatNWIS functions are still there, but since version 2.7.27 they stop with an error unless you set override_error = TRUE. That argument works only until USGS turns the service off.",
+ "summary": "The new read_waterdata functions are in the release. The old readNWIS and whatNWIS functions are still there, but since version 2.7.27 they stop with an error unless you set override_error = TRUE. That argument helps until 22 February 2027 at the latest, and for peaks and ratings not even that long.",
  "fix": "Use the function map of this site to find the new name of each function.",
  "note": "",
  "timeout": null,

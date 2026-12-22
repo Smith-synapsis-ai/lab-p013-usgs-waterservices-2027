@@ -8,7 +8,7 @@
  "downloads_read": "2026-12-22",
  "source_url": "https://cran.r-project.org/src/contrib/nhdplusTools_1.5.2.tar.gz",
  "source_root": "nhdplusTools/",
- "repo": "https://github.com/doi-usgs/nhdplusTools",
+ "repo": "https://github.com/DOI-USGS/hydrogeofetch",
  "read": "2026-12-22",
  "grade": "breaks",
  "when": "shutdown",
@@ -17,7 +17,13 @@
  "summary": "Only get_nwis(), which finds stream gages in an area, asks the old service. When the request fails, the function does not stop: it warns \"No gages found in this AOI.\" and returns NULL. That is easy to read as a result.",
  "fix": "Use dataRetrieval::read_waterdata_monitoring_location() with a bounding box.",
  "note": "",
- "timeout": null,
+ "timeout": {
+  "seconds": 60,
+  "kind": "r",
+  "file": "R/get_hydro.R",
+  "line": 170,
+  "text": "u <- suppressWarnings(url(u, \"rb\"))"
+ },
  "sites": [
   {
    "file": "R/get_hydro.R",
@@ -28,8 +34,9 @@
  ],
  "links": [],
  "dev": {
-  "commit": "6e07422",
-  "date": "2026-12-21",
+  "branch": "nhdplusTools-1.5",
+  "commit": "73f64c5",
+  "date": "2026-05-24",
   "state": "same"
  },
  "watch": [],

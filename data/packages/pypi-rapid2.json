@@ -19,6 +19,7 @@
  "note": "",
  "timeout": {
   "seconds": 30,
+  "kind": "fixed",
   "file": "src/rapid2/pull/usgs.py",
   "line": 138,
   "text": "with urllib.request.urlopen(YS_url, timeout=30) as response:"
@@ -33,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "b3291d9",
   "date": "2026-12-17",
   "state": "same"

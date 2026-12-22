@@ -45,6 +45,7 @@
   }
  ],
  "dev": {
+  "branch": null,
   "commit": "baf8ef7",
   "date": "2026-12-14",
   "state": "same"

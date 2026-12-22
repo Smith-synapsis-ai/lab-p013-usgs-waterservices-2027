@@ -14,9 +14,9 @@
  "when": "now",
  "where": "the functions that download peaks and daily values",
  "via": "dataRetrieval",
- "summary": "ratioPeakMax1Day(), jointPeaks(), plotPeaks_batch() and readNWISwatstore() call readNWISpeak(), readNWISdv() or readNWISsite(). These stop with an error in dataRetrieval 2.7.27 and later. jointPeaks() hides the error and reports a \"possible internet hickup\". The low-outlier test itself works on your own data.",
- "fix": "Use read_waterdata_peaks(), read_waterdata_daily() and read_waterdata_monitoring_location(). The code depends on the old column names (peak_va, peak_dt), so these need a translation too.",
- "note": "",
+ "summary": "ratioPeakMax1Day(), jointPeaks(), plotPeaks_batch() and readNWISwatstore() call readNWISpeak(), readNWISdv() or readNWISsite(). These stop with an error in dataRetrieval 2.7.27 and later. jointPeaks() hides the error and reports a \"possible internet hickup\". readNWISwatstore() also reads a page of the old USGS website itself. The low-outlier test itself works on your own data.",
+ "fix": "Use read_waterdata_peaks(), read_waterdata_daily() and read_waterdata_monitoring_location(). The code depends on the old column names (peak_va, peak_dt), so these need a translation too. The new functions do not return the WATSTORE file that readNWISwatstore() writes.",
+ "note": "Annual peaks end earlier. They come from NWISWeb, the old USGS website, and USGS plans to redirect its peaks addresses from 11 January 2027. We have not tested this. So an older dataRetrieval does not help with peaks after that day.",
  "timeout": null,
  "sites": [
   {
@@ -48,6 +48,12 @@
    "line": 26,
    "text": "pkall <- dataRetrieval::readNWISpeak(site, convert=FALSE)",
    "note": "Annual peaks."
+  },
+  {
+   "file": "R/readNWISwatstore.R",
+   "line": 9,
+   "text": "headit <- \"https://nwis.waterdata.usgs.gov/nwis/peak?site_no=\"",
+   "note": "Reads an NWISWeb page itself, before it calls dataRetrieval."
   }
  ],
  "links": [],

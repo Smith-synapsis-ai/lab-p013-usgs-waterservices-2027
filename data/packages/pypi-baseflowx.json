@@ -19,6 +19,7 @@
  "note": "",
  "timeout": {
   "seconds": 60,
+  "kind": "fixed",
   "file": "baseflowx/io.py",
   "line": 80,
   "text": "with urlopen(url, timeout=60) as response:"
@@ -33,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "10e6acb",
   "date": "2026-08-19",
   "state": "same"

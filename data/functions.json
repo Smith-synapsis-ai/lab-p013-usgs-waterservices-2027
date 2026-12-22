@@ -84,7 +84,7 @@
       "line": 103
      }
     ],
-    "note": "The error message of the function names read_waterdata_monitoring_location; the USGS table names read_waterdata_ts_meta. The first finds sites, the second finds sites by the data they have."
+    "note": "The error message of the function names read_waterdata_monitoring_location; the USGS table names read_waterdata_ts_meta. read_waterdata_monitoring_location finds sites. read_waterdata_ts_meta finds sites by the data that they have."
    },
    {
     "old": "whatNWISdata",
@@ -258,6 +258,21 @@
      }
     ],
     "note": "The old function is no longer in the package."
+   },
+   {
+    "old": "readNWISuse",
+    "host": "",
+    "stops_at": null,
+    "official_new": "",
+    "official_available_on": "",
+    "new": [
+     {
+      "name": "read_wateruse",
+      "file": "R/read_wateruse.R",
+      "line": 68
+     }
+    ],
+    "note": "The old function is no longer in the package since 2.7.27. In 2.7.26 it only returned a message that its server is gone. read_wateruse returns modeled water use from another USGS service, not the same data."
    }
   ]
  },
@@ -327,6 +342,21 @@
     "old": "get_qwdata",
     "new": "get_samples",
     "note": "Already switched off in 1.4.0."
+   },
+   {
+    "old": "get_water_use",
+    "new": "nwdc.get_wateruse",
+    "note": "Already switched off in 1.4.0. It is in the module nwdc, not waterdata, and returns modeled water use, not the same data."
+   },
+   {
+    "old": "query_waterservices",
+    "new": "the function for the service that you need",
+    "note": "It took the service as an argument, like get_record()."
+   },
+   {
+    "old": "query_waterdata",
+    "new": "get_peaks",
+    "note": "In 1.4.0 it accepted only the service \"peaks\"."
    }
   ]
  }

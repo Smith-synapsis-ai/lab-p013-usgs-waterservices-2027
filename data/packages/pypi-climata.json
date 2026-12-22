@@ -34,6 +34,7 @@
   }
  ],
  "dev": {
+  "branch": null,
   "commit": "2028bdb",
   "date": "2017-09-14",
   "state": "same"

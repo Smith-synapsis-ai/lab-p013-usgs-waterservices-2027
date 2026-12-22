@@ -88,3 +88,55 @@ def test_readme():
     text = (ROOT / "README.md").read_text()
     assert b.readme_table(b.load()) in text
     assert not re.search(r"/(issues|pull)/\d", text) and not re.search(r"[\w-]+/[\w.-]+#\d", text)
+
+
+# Sentences that a blind check found wrong or misleading on 22 December 2026, and where they were.
+WRONG_PHRASES = (
+    "This works until USGS turns the service off.", "has the module. It works until USGS turns the service off", "it can work until 22 February 2027.",
+    "That argument works only until USGS", "the package can work until the shutdown.", "after 22 February 2027.",     # peaks and ratings end earlier
+    "names the new function for each old one", "The first finds sites, the second",
+    "more slowly from January on", "On the two redirect days",
+)
+
+
+def test_wrong_phrases_do_not_come_back(site):
+    out, pages = site
+    texts = {p: (out / p / "index.html").read_text() for p in pages}
+    texts.update({"README": (ROOT / "README.md").read_text(), "data": (out / "data/packages.json").read_text(), "map": (out / "data/functions.json").read_text()})
+    for name, text in texts.items():
+        for phrase in WRONG_PHRASES:
+            assert phrase not in text, (name, phrase)
+    assert "until 22 February 2027" not in texts["packages/pypi-pygwretrieval/"] and "Only the fallback ends" in texts["packages/pypi-pygwretrieval/"]
+    assert "waits at most 30" not in texts["packages/pypi-mhkit/"] and "By default this code waits 30 seconds" in texts["packages/pypi-mhkit/"]
+    assert "default branch" not in texts["packages/cran-nhdplustools/"] and "branch nhdplusTools-1.5" in texts["packages/cran-nhdplustools/"]
+    assert "R waits its default of 60 seconds" in texts["packages/cran-nhdplustools/"] and "1 February 2027" in texts["packages/cran-nhdplustools/"]
+
+
+def test_see_also_stays_in_the_same_language(site):
+    """An R package must not link to the Python library with almost the same name."""
+    out, _ = site
+    for r in b.load()["packages"]:
+        text = (out / "packages" / r["slug"] / "index.html").read_text()
+        for other in re.findall(r'See also: <a href="../([^"/]+)/">', text):
+            assert other.split("-")[0] == r["slug"].split("-")[0], r["slug"]
+        if r["ecosystem"] == "CRAN" and r["via"] == "dataRetrieval":
+            assert 'See also: <a href="../cran-dataretrieval/">' in text, r["slug"]
+
+
+def test_readers_of_peaks_say_that_peaks_end_earlier(site):
+    out, _ = site
+    seen = set()
+    for r in b.load()["packages"]:
+        if r["grade"] == "breaks" and any(re.search(r"nwis/peak|readNWISpeak|peaks", s["text"]) or "nnual peaks" in s["note"] for s in r["sites"]):
+            seen.add(r["name"])
+            assert "Annual peaks end earlier" in (out / "packages" / r["slug"] / "index.html").read_text(), r["slug"]
+    assert {"MGBT", "whitewater", "countyfloods", "hydrofunctions", "usgs-mcp", "tsgettoolbox-nwis", "stormhub"} <= seen
+    assert (out / "functions/index.html").read_text().count("Peaks and ratings end earlier") == 2
+
+
+def test_function_map_has_the_late_additions(site):
+    out, _ = site
+    text = (out / "functions/index.html").read_text()
+    for s in ('id="readNWISuse"', "read_wateruse()", "<code>nwdc.get_wateruse()</code>", "nwis.query_waterservices()", "nwis.query_waterdata()", "14 old R functions and 15 old Python functions"):
+        assert s in text, s
+    assert "waterdata.nwdc" not in text

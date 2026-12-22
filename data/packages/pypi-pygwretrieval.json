@@ -15,7 +15,7 @@
  "where": "the whole package on a fresh install",
  "via": "dataretrieval",
  "summary": "The package gets its data from the new API by default, but it still imports the old nwis module at the top as a fallback. It allows dataretrieval 1.5.0, where that import raises ImportError, so import pyGWRetrieval fails.",
- "fix": "Remove the fallback and its import, or import it only when it is needed. As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "fix": "Remove the fallback and its import, or import it only when it is needed. As a stopgap, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\". The package asks the new API first, so with that version it should keep working after the shutdown. Only the fallback ends.",
  "note": "",
  "timeout": null,
  "sites": [
@@ -34,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "26a27b5",
   "date": "2026-07-08",
   "state": "same"

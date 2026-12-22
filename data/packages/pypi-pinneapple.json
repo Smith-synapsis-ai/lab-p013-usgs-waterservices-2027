@@ -19,6 +19,7 @@
  "note": "",
  "timeout": {
   "seconds": 10,
+  "kind": "default",
   "file": "src/pinneapple_systems/digital_twin/io/usgs.py",
   "line": 77,
   "text": "def fetch_iv(site_id: str, parameter_cd: str = DISCHARGE, period: str = \"P5D\", timeout_s: float = 10.0,"
@@ -33,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "fb3572e1",
   "date": "2026-12-22",
   "state": "same"

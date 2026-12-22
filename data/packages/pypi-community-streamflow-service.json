@@ -19,6 +19,7 @@
  "note": "",
  "timeout": {
   "seconds": 60,
+  "kind": "fixed",
   "file": "src/csfs/connectors/base.py",
   "line": 53,
   "text": "timeout=httpx.Timeout(60.0, connect=10.0),"
@@ -33,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "445e6df",
   "date": "2026-08-27",
   "state": "same"

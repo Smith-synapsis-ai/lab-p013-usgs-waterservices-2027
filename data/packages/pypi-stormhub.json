@@ -16,7 +16,7 @@
  "via": "dataretrieval",
  "summary": "The gage catalog uses the old nwis module. The package pins dataretrieval 1.0.11, so it works today and stops at the shutdown.",
  "fix": "Use the waterdata module for sites, daily values, peaks and statistics, and lift the pin.",
- "note": "",
+ "note": "Annual peaks end earlier. They come from NWISWeb, the old USGS website, and USGS plans to redirect its peaks addresses from 11 January 2027. We have not tested this.",
  "timeout": null,
  "sites": [
   {
@@ -52,6 +52,7 @@
   }
  ],
  "dev": {
+  "branch": null,
   "commit": "a38ff1d",
   "date": "2026-12-01",
   "state": "same"

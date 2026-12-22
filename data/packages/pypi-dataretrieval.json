@@ -15,7 +15,7 @@
  "where": "the library itself",
  "via": null,
  "summary": "The waterdata module calls the new API. The old nwis module is gone since version 1.5.0: importing it raises ImportError.",
- "fix": "Use dataretrieval.waterdata. As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "fix": "Use dataretrieval.waterdata. As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\". Peaks and ratings end earlier: see the page of old and new functions.",
  "note": "",
  "timeout": null,
  "sites": [

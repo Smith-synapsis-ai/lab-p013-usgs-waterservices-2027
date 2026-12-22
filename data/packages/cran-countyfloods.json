@@ -16,7 +16,7 @@
  "via": "dataRetrieval",
  "summary": "The functions that find gages and download their flow call whatNWISsites(), readNWISsite(), readNWISdv() and readNWISpeak(), which stop with an error in dataRetrieval 2.7.27 and later.",
  "fix": "Use read_waterdata_monitoring_location(), read_waterdata_daily() and read_waterdata_peaks().",
- "note": "",
+ "note": "Annual peaks end earlier. They come from NWISWeb, the old USGS website, and USGS plans to redirect its peaks addresses from 11 January 2027. We have not tested this. So an older dataRetrieval does not help with peaks after that day.",
  "timeout": null,
  "sites": [
   {

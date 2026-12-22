@@ -19,6 +19,7 @@
  "note": "",
  "timeout": {
   "seconds": 30,
+  "kind": "fixed",
   "file": "usgs_data_fetcher/fetcher.py",
   "line": 64,
   "text": "r = requests.get(url, timeout=30)"
@@ -33,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "3d66a10",
   "date": "2026-02-18",
   "state": "same"

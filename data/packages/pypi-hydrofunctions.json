@@ -16,7 +16,7 @@
  "via": null,
  "summary": "The main class and the functions for sites and statistics call the old service. peaks(), field_meas() and rating_curve() use the NWISWeb pages, which USGS is also closing.",
  "fix": "We found no newer release that uses the new API. dataretrieval.waterdata covers daily values, instantaneous values, sites, statistics, peaks and ratings.",
- "note": "",
+ "note": "Annual peaks end earlier. They come from NWISWeb, the old USGS website, and USGS plans to redirect its peaks addresses from 11 January 2027. We have not tested this. For rating curves, USGS gave 7 December 2026 as the day of the redirect.",
  "timeout": null,
  "sites": [
   {
@@ -46,6 +46,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "488c12f",
   "date": "2024-01-22",
   "state": "same"

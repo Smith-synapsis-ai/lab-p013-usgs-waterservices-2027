@@ -34,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "0dd432b",
   "date": "2026-09-16",
   "state": "same"

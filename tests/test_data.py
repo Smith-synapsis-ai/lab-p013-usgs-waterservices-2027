@@ -57,7 +57,7 @@ def test_functions():
     f = json.loads((ROOT / "data/functions.json").read_text())
     assert {"readNWISdv", "readNWISuv", "readNWISpeak", "readNWISrating"} <= {x["old"] for x in f["r"]["functions"]}
     for x in f["r"]["functions"]:
-        assert x["new"] and x["official_available_on"] in ("main (CRAN)", "develop"), x["old"]
+        assert x["new"] and (x["official_available_on"] in ("main (CRAN)", "develop") or x["old"] == "readNWISuse"), x["old"]
         assert x["stops_at"] or "no longer in the package" in x["note"], x["old"]
 
 

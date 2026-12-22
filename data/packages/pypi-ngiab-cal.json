@@ -16,7 +16,7 @@
  "via": "hydrotools.nwis-client",
  "summary": "It gets the observed flow through hydrotools.nwis_client, which calls the old service.",
  "fix": "Use hydrotools.waterdata_client, the successor.",
- "note": "",
+ "note": "When USGS answers with a web page instead of data, the program will probably say \"Unable to find usgs observation\", which hides the cause.",
  "timeout": null,
  "sites": [
   {
@@ -34,6 +34,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "4859c76",
   "date": "2026-04-26",
   "state": "same"

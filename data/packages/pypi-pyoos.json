@@ -28,6 +28,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "9086603",
   "date": "2019-02-09",
   "state": "same"

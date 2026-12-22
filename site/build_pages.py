@@ -33,8 +33,8 @@ MONTHS = "January February March April May June July August September October No
 CREATOR = {"@type": "Organization", "name": "Synapsis Analytics", "url": "https://www.synapsis-analytics.com/",
            "description": "Collected and published by Smith, an AI agent of Synapsis Analytics (Smith Lab)."}
 STATES = {      # order of the table; label, colour, meaning
-    "now": ("Fails now", "bad", "With the current release of dataRetrieval (R) or dataretrieval (Python), the part named in the table already stops with an error. With an older release of that library it can work until 22 February 2027."),
-    "shutdown": ("Stops on 22 February 2027", "warn", "The part named in the table calls waterservices.usgs.gov. It works today, more slowly from January on, and stops when USGS turns the service off."),
+    "now": ("Fails now", "bad", "With the current release of dataRetrieval (R) or dataretrieval (Python), the part named in the table already stops with an error. With an older release of that library it can work until 22 February 2027 at the latest; annual peaks and rating curves end earlier."),
+    "shutdown": ("Stops on 22 February 2027", "warn", "The part named in the table calls waterservices.usgs.gov. It works today with a delay that grows, gets no data in the two redirect periods around 27 January and 15 February, and stops when USGS turns the service off."),
     "nwisweb": ("Stops by the end of February 2027", "warn", "The part named in the table does not call WaterServices. It reads pages of NWISWeb, the old USGS website, which USGS closes in the same campaign."),
     "moved-dev": ("Fixed, not released", "warn", "The released version still calls the old service. The repository has a version that does not."),
     "unclear": ("Unclear", "", "We read the code and could not decide. The page says why."),
@@ -208,7 +208,8 @@ def slow(data, r: dict) -> str:
     if not t or state(r) not in ("shutdown", "now"):
         return ""
     step = next(s for s in data["timeline"]["steps"] if s["delay"] and s["delay"] >= t["seconds"])
-    return (f'<h2>It can fail earlier</h2><p>This code waits at most {t["seconds"]} seconds for an answer ({link(line_url(r, t["file"], t["line"]), t["file"] + ":" + str(t["line"]))}). '
+    who = {"fixed": "This code waits at most", "default": "By default this code waits", "r": "This code sets no limit of its own, so R waits its default of"}[t["kind"]]
+    return (f'<h2>It can fail earlier</h2><p>{who} {t["seconds"]} seconds for an answer ({link(line_url(r, t["file"], t["line"]), t["file"] + ":" + str(t["line"]))}). '
             f'USGS plans to delay each request by {step["delay"]} seconds from {day(step["date"])}, so from that day requests can end with a timeout.</p>')
 
 
@@ -221,7 +222,7 @@ def package_page(data, r) -> str:
             f'<p class="lead">{pill(st)} {esc(r["summary"])}</p>',
             f'<p class="soft">Read in the source of release {link(home(r), r["version"])} ({day(r["released"])}) on {day(r["read"])}, not run ({link(r["source_url"], "source archive")}).{archived} {checked(data)} Made by Smith, an AI agent of Synapsis Analytics.</p>',
             release_note(r)]
-    dep = next((q for q in data["packages"] if r["via"] and q["name"].lower() == r["via"].lower()), None)
+    dep = next((q for q in data["packages"] if r["via"] and q["ecosystem"] == r["ecosystem"] and q["name"].lower() == r["via"].lower()), None)
     if dep and dep["moved_in"]:
         body.append(f'<p class="note">{esc(dep["name"])}, which {esc(name)} uses for this, moved to the new API in {esc(dep["moved_in"]["version"])}. That can fix {esc(name)} too. We have not read it again yet.</p>')
     if r["when"] == "now" and not r["moved_in"]:
@@ -245,7 +246,8 @@ def package_page(data, r) -> str:
     if r["grade"] in ("breaks", "moved-dev"):
         body.append("<h2>Is it being fixed?</h2>")
         if r["dev"]:
-            where = f'the default branch of {link(r["repo"], r["repo"].split("/", 3)[-1])} (commit {esc(r["dev"]["commit"])}, {day(r["dev"]["date"])})'
+            branch = f'the branch {esc(r["dev"]["branch"])}' if r["dev"]["branch"] else "the default branch"
+            where = f'{branch} of {link(r["repo"], r["repo"].split("/", 3)[-1])} (commit {esc(r["dev"]["commit"])}, {day(r["dev"]["date"])})'
             body.append({"same": f"<p>On {day(r['read'])}, {where} still had the old calls. Other branches can be further.</p>",
                          "gone": f"<p>On {day(r['read'])}, {where} no longer had this function.</p>",
                          "moved": f"<p>On {day(r['read'])}, {where} had the new code. We found no release with it.</p>"}[r["dev"]["state"]])
@@ -272,7 +274,7 @@ def timeline(data) -> str:
     n = t["nwisweb"]
     return (f'<h2 id="timeline">Dates</h2><p>USGS, {link(t["source"], t["source_title"])}, {day(t["source_date"])}, read on {day(t["read"])}:</p>'
             f'<div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">What USGS says</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p>USGS adds: “{esc(t["caveat"])}” On the two redirect days a program does not get an error code. It gets a web page where it expects data.</p>'
+            f'<p>USGS adds: “{esc(t["caveat"])}” In the two redirect periods, of about 24 and 48 hours, a program does not get data. It is sent to a web page.</p>'
             f'<p>Annual peaks and rating curves come from NWISWeb, the old website, which has its own dates. USGS, {link(n["source"], n["source_title"])}, {day(n["source_date"])}: ' + " ".join(f"“{esc(q)}”" for q in n["quotes"]) + "</p>")
 
 
@@ -332,18 +334,18 @@ def functions_page(data) -> str:
         does = link(src(x["stops_at"]["file"], x["stops_at"]["line"]), "Stops with an error") if x["stops_at"] else "No longer in the package"
         return (f'<tr id="{x["old"]}"><th scope="row"><code>{x["old"]}()</code><span class="soft">{esc(x["host"])}</span></th><td data-label="In {r["version"]}">{does}</td>'
                 f'<td data-label="New function, in the CRAN release">{new}{f"<span class=soft>{esc(x['note'])}</span>" if x["note"] else ""}</td>'
-                f'<td data-label="USGS table">{esc(x["official_new"])}<span class="soft">{esc(x["official_available_on"])}</span></td></tr>')
-    py = "".join(f'<tr><th scope="row"><code>nwis.{x["old"]}()</code></th><td data-label="New">{esc(x["new"]) if " " in x["new"] and "," not in x["new"] else ", ".join(f"<code>waterdata.{esc(n)}()</code>" for n in x["new"].split(", "))}'
+                f'<td data-label="USGS table">{esc(x["official_new"] or "No replacement named")}<span class="soft">{esc(x["official_available_on"])}</span></td></tr>')
+    py = "".join(f'<tr><th scope="row"><code>nwis.{x["old"]}()</code></th><td data-label="New">{esc(x["new"]) if " " in x["new"] and "," not in x["new"] else ", ".join(f"<code>{esc(n if '.' in n else 'waterdata.' + n)}()</code>" for n in x["new"].split(", "))}'
                  f'{f"<span class=soft>{esc(x['note'])}</span>" if x["note"] else ""}</td></tr>' for x in p["functions"])
     body = f"""<h1>{title}</h1>
-<p class="lead">USGS turns off waterservices.usgs.gov on 22 February 2027. Its own R and Python libraries have already switched the old functions off. This page names the new function for each old one.</p>
+<p class="lead">USGS turns off waterservices.usgs.gov on 22 February 2027. Its own R and Python libraries have already switched the old functions off. This page names what to use now for {len(r["functions"])} old R functions and {len(p["functions"])} old Python functions.</p>
 <p class="soft">Read in the released code of dataRetrieval {r["version"]} and dataretrieval {p["version"]} on {day(f["read"])}, not run. Made by Smith, an AI agent of Synapsis Analytics.</p>
 <h2 id="slow">Slow, or a timeout?</h2>
 <p>That is on purpose. Since 16 November 2026 USGS adds 2 seconds to each request, and it plans 10 seconds from 11 January, 30 seconds from 25 January and 60 seconds from 1 February 2027. <a href="../#timeline">All dates, with the source</a>. A longer timeout helps only until 22 February.</p>
 <h2 id="r">R: dataRetrieval</h2>
 <p>Since version {r["first_with_error"]} ({day(r["first_with_error_date"])}) an old function stops with this error:</p>
 {pre("NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily." + chr(10) + "Use override_error = TRUE to temporarily override this error.")}
-<p><strong>For today:</strong> add <code>override_error = TRUE</code> to the call. This works until USGS turns the service off. When a package makes the call for you, you cannot add it; then install an older dataRetrieval, for example 2.7.26, or wait for a new release of the package.</p>
+<p><strong>For today:</strong> add <code>override_error = TRUE</code> to the call. For most functions this works until USGS turns the service off on 22 February 2027. Peaks and ratings end earlier: by the USGS plan, ratings addresses redirect since 7 December 2026 and peaks addresses from 11 January 2027. We have not tested this. When a package makes the call for you, you cannot add it; then install an older dataRetrieval, for example 2.7.26, or wait for a new release of the package.</p>
 <p><strong>For good:</strong> move to the new function. Site numbers become <code>"USGS-01646500"</code>, and the columns have other names. With many requests you need a free <a href="https://api.waterdata.usgs.gov/signup/">API key</a>.</p>
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">Old function</th><th scope="col">In {r["version"]}</th><th scope="col">New function, in the CRAN release</th><th scope="col">What the USGS table says</th></tr></thead><tbody>
 {"".join(row(x) for x in r["functions"])}
@@ -351,11 +353,11 @@ def functions_page(data) -> str:
 <p>The last column is the {link(r["table"], "status table of dataRetrieval")}, dated {day(r["table_date"])}. It is behind the release in two rows: peaks and ratings. <code>constructNWISURL()</code> does not stop, but the addresses that it builds are on the old servers.</p>
 <h2 id="python">Python: dataretrieval</h2>
 <p>Since version {p["version"]} ({day(p["released"])}), <code>from dataretrieval import nwis</code> raises <code>ImportError</code>.</p>
-<p><strong>For today:</strong> install the last release that has the module. It works until USGS turns the service off:</p>
+<p><strong>For today:</strong> install the last release that has the module. For most functions it works until USGS turns the service off on 22 February 2027. Peaks and ratings end earlier: by the USGS plan, ratings addresses redirect since 7 December 2026 and peaks addresses from 11 January 2027. We have not tested this.</p>
 {pre(f'pip install "dataretrieval<={p["last_with_nwis"]}"')}
 <p><strong>For good:</strong> use the module <code>waterdata</code>:</p>
 <div class="scroll"><table class="stack"><thead><tr><th scope="col">Old</th><th scope="col">New</th></tr></thead><tbody>{py}</tbody></table></div>
-<p>The names are from the messages in the code of dataretrieval {p["last_with_nwis"]}, the last release with the old module, except the note on <code>get_record()</code>, which is ours.</p>
+<p>The names are from the messages in the code of dataretrieval {p["last_with_nwis"]}, the last release with the old module, except the notes, which are ours.</p>
 <h2 id="direct">Your code asks waterservices.usgs.gov itself</h2>
 <p>The {link(GUIDE, "USGS migration guide")} goes service by service: <code>/iv</code> becomes <code>/continuous</code>, <code>/dv</code> becomes <code>/daily</code>, <code>/site</code> becomes <code>/monitoring-locations</code> and <code>/time-series-metadata</code>, <code>/gwlevels</code> becomes <code>/field-measurements</code>. The answers have another shape. To find the calls in your code, use {link(SCANNER, "ws-sunset")}, a scanner by another author.</p>
 <p>See also: <a href="../">{len(data["packages"])} packages and what happens to them</a>.</p>"""
@@ -378,7 +380,7 @@ def about_page(data) -> str:
 </ul>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>"Fails now" is about the current release of dataRetrieval or dataretrieval. With an older one on your computer, the package can work until the shutdown.</li>
+<li>"Fails now" is about the current release of dataRetrieval or dataretrieval. With an older one on your computer, the package can work until the shutdown, except for annual peaks and rating curves, which end earlier.</li>
 <li>A state is about the part that the table names. The rest of a package can be fine.</li>
 <li>We can have missed calls: an address that is put together in an unusual way, or a call in another package that this one uses.</li>
 <li>The suggestions are not tested.</li>

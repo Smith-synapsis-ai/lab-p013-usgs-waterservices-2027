@@ -16,7 +16,7 @@
  "via": null,
  "summary": "All functions for values, sites and statistics call the old service. nwis_measurements() and nwis_peak() use NWISWeb pages, which USGS is also closing.",
  "fix": "Use tsgettoolbox-wdfn, the package for the new API by the same author.",
- "note": "",
+ "note": "Annual peaks end earlier. They come from NWISWeb, the old USGS website, and USGS plans to redirect its peaks addresses from 11 January 2027. We have not tested this.",
  "timeout": null,
  "sites": [
   {
@@ -46,6 +46,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "69affe4",
   "date": "2026-10-15",
   "state": "same"

@@ -28,6 +28,7 @@
  ],
  "links": [],
  "dev": {
+  "branch": null,
   "commit": "df64ace",
   "date": "2021-05-06",
   "state": "same"
