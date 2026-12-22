@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "mpcaHydro",
+ "version": "3.0.2",
+ "released": "2026-10-07",
+ "archived": null,
+ "downloads_30d": 101,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/89/59/6f6d1992c7574b94630936f334dfa53f589a2abda5ff5b8c932109006df8/mpcahydro-3.0.2.tar.gz",
+ "source_root": "mpcahydro-3.0.2/",
+ "repo": "https://github.com/mfratkin1/mpcaHydro",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS source",
+ "via": null,
+ "summary": "The USGS source uses dataretrieval.waterdata, the new API.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/mpcaHydro/sources/waterdata.py",
+   "line": 2,
+   "text": "from dataretrieval import waterdata",
+   "note": "Imports the new module."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 1
+}

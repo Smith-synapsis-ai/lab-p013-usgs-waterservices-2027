@@ -1,0 +1,36 @@
+{
+ "ecosystem": "CRAN",
+ "name": "hydrolinks",
+ "version": "0.10.0",
+ "released": "2018-04-12",
+ "archived": "2021-03-11",
+ "downloads_30d": 70,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/Archive/hydrolinks/hydrolinks_0.10.0.tar.gz",
+ "source_root": "hydrolinks/",
+ "repo": null,
+ "read": "2026-12-22",
+ "grade": "not-affected",
+ "when": null,
+ "where": "water-quality data only",
+ "via": null,
+ "summary": "Only a vignette uses dataRetrieval, and only for the Water Quality Portal, which is another service.",
+ "fix": "Nothing.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "vignettes/wqp_lake_linking_example.Rmd",
+   "line": 45,
+   "text": "lsites = whatWQPsites(siteType =\"Lake, Reservoir, Impoundment\", statecode='US:55')",
+   "note": "A call to the Water Quality Portal."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 0
+}

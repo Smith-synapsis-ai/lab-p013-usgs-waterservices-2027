@@ -1,0 +1,45 @@
+{
+ "ecosystem": "PyPI",
+ "name": "rapid2",
+ "version": "2.0.0b6",
+ "released": "2026-12-02",
+ "archived": null,
+ "downloads_30d": 202,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/6b/24/a5d216a9facb19a61c8a3fd02e8b9e550c980d5051ad83bf3d5af6d2c845/rapid2-2.0.0b6.tar.gz",
+ "source_root": "rapid2-2.0.0b6/",
+ "repo": "https://github.com/c-h-david/rapid2",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the download of USGS flow",
+ "via": null,
+ "summary": "The function that downloads observed flow calls the old service. When a request fails it warns and goes on with the next gage, so the result can be incomplete.",
+ "fix": "Use the daily collection of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": {
+  "seconds": 30,
+  "file": "src/rapid2/pull/usgs.py",
+  "line": 138,
+  "text": "with urllib.request.urlopen(YS_url, timeout=30) as response:"
+ },
+ "sites": [
+  {
+   "file": "src/rapid2/pull/usgs.py",
+   "line": 124,
+   "text": "YS_url = \"https://waterservices.usgs.gov/nwis/dv/\"",
+   "note": "Daily values."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "b3291d9",
+  "date": "2026-12-17",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

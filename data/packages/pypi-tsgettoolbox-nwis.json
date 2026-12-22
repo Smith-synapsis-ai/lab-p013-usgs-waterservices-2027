@@ -1,0 +1,58 @@
+{
+ "ecosystem": "PyPI",
+ "name": "tsgettoolbox-nwis",
+ "version": "27.0.0",
+ "released": "2026-10-15",
+ "archived": null,
+ "downloads_30d": 46,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/56/42/d1ba5c2537105550e4963a7a266db9720b6b2576159797fcf2e20f65ee3d/tsgettoolbox_nwis-27.0.0.tar.gz",
+ "source_root": "tsgettoolbox_nwis-27.0.0/",
+ "repo": "https://github.com/timcera/tsgettoolbox_nwis",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the nwis functions",
+ "via": null,
+ "summary": "All functions for values, sites and statistics call the old service. nwis_measurements() and nwis_peak() use NWISWeb pages, which USGS is also closing.",
+ "fix": "Use tsgettoolbox-wdfn, the package for the new API by the same author.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/tsgettoolbox_nwis/nwis.py",
+   "line": 1422,
+   "text": "url = r\"http://waterservices.usgs.gov/nwis/iv/\"",
+   "note": "Instantaneous values."
+  },
+  {
+   "file": "src/tsgettoolbox_nwis/nwis.py",
+   "line": 1514,
+   "text": "url = r\"http://waterservices.usgs.gov/nwis/dv/\"",
+   "note": "Daily values."
+  },
+  {
+   "file": "src/tsgettoolbox_nwis/nwis.py",
+   "line": 1653,
+   "text": "url = r\"http://waterservices.usgs.gov/nwis/site/\"",
+   "note": "Sites."
+  },
+  {
+   "file": "src/tsgettoolbox_nwis/nwis.py",
+   "line": 2122,
+   "text": "url = r\"http://nwis.waterdata.usgs.gov/nwis/peak/\"",
+   "note": "Annual peaks, from an NWISWeb page."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "69affe4",
+  "date": "2026-10-15",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 23,
+ "new_calls": 0
+}

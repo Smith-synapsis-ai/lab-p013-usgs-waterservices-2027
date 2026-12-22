@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "pyGWRetrieval",
+ "version": "0.2.0.post1",
+ "released": "2026-07-09",
+ "archived": null,
+ "downloads_30d": 23,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/9a/34/c6b4a45e1aecbc46a4b5eaea4b7532ef9f10aff18ad0d6ef360a064684df/pygwretrieval-0.2.0.post1.tar.gz",
+ "source_root": "pygwretrieval-0.2.0.post1/",
+ "repo": "https://github.com/montimaj/pyGWRetrieval",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the whole package on a fresh install",
+ "via": "dataretrieval",
+ "summary": "The package gets its data from the new API by default, but it still imports the old nwis module at the top as a fallback. It allows dataretrieval 1.5.0, where that import raises ImportError, so import pyGWRetrieval fails.",
+ "fix": "Remove the fallback and its import, or import it only when it is needed. As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "pyGWRetrieval/retrieval.py",
+   "line": 44,
+   "text": "import dataretrieval.nwis as nwis  # legacy fallback (deprecated USGS endpoints)",
+   "note": "Runs when the package is imported."
+  },
+  {
+   "file": "pyGWRetrieval/__init__.py",
+   "line": 30,
+   "text": "from .retrieval import GroundwaterRetrieval",
+   "note": "The package imports that file at once."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "26a27b5",
+  "date": "2026-07-08",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 1
+}

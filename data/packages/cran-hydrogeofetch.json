@@ -1,0 +1,40 @@
+{
+ "ecosystem": "CRAN",
+ "name": "hydrogeofetch",
+ "version": "2.0.5",
+ "released": "2026-10-30",
+ "archived": null,
+ "downloads_30d": 1746,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/hydrogeofetch_2.0.5.tar.gz",
+ "source_root": "hydrogeofetch/",
+ "repo": "https://github.com/DOI-USGS/hydrogeofetch",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "get_nwis()",
+ "via": null,
+ "summary": "Only get_nwis(), which finds stream gages in an area, asks the old service. When the request fails, the function does not stop: it warns \"No gages found in this AOI.\" and returns NULL. That is easy to read as a result.",
+ "fix": "Use dataRetrieval::read_waterdata_monitoring_location() with a bounding box.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/get_hydro.R",
+   "line": 163,
+   "text": "u <- paste0(\"https://waterservices.usgs.gov/nwis/site/?format=mapper&bBox=\",",
+   "note": "The only place in the package that uses the old host."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "6e07422",
+  "date": "2026-12-21",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "pyoos",
+ "version": "0.8.4",
+ "released": "2017-03-30",
+ "archived": null,
+ "downloads_30d": 268,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/06/ab/92a8b4763e4274c942aa669cbca5602f0d125ecca29479cbcca45a69bfae/pyoos-0.8.4.tar.gz",
+ "source_root": "pyoos-0.8.4/",
+ "repo": "https://github.com/ioos/pyoos",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the USGS collector",
+ "via": null,
+ "summary": "The USGS collector asks the old service for instantaneous values. The other collectors do not use it.",
+ "fix": "dataretrieval.waterdata covers these data. The newest pyoos release is from 2017.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "pyoos/collectors/usgs/usgs_rest.py",
+   "line": 12,
+   "text": "self.rest_url = 'http://waterservices.usgs.gov/nwis/iv'",
+   "note": "The address of the collector."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "9086603",
+  "date": "2019-02-09",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

@@ -1,0 +1,54 @@
+{
+ "read": "2026-12-22",
+ "source": "https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/",
+ "source_title": "Intentional degradations to WaterServices ahead of final decommissioning",
+ "source_date": "2026-09-18",
+ "caveat": "The timing and length of these delays may be adjusted as necessary.",
+ "steps": [
+  {
+   "date": "2026-11-16",
+   "delay": 2,
+   "quote": "On November 16th, 2026, we will add a 2 second delay to all requests made to WaterServices."
+  },
+  {
+   "date": "2027-01-11",
+   "delay": 10,
+   "quote": "On January 11th, 2027, we will increase this delay to 10 seconds per request."
+  },
+  {
+   "date": "2027-01-25",
+   "delay": 30,
+   "quote": "On January 25th, 2027, we will increase this delay to 30 seconds per request."
+  },
+  {
+   "date": "2027-01-27",
+   "delay": null,
+   "quote": "On January 27th, 2027, we will redirect all requests to waterservices.usgs.gov to this blog post for approximately 24 hours."
+  },
+  {
+   "date": "2027-02-01",
+   "delay": 60,
+   "quote": "On February 1st, 2027, we will increase the delay to 60 seconds per request."
+  },
+  {
+   "date": "2027-02-15",
+   "delay": null,
+   "quote": "On February 15th, 2027, we will redirect all requests to waterservices.usgs.gov to this blog post for approximately 48 hours."
+  },
+  {
+   "date": "2027-02-22",
+   "delay": null,
+   "quote": "On February 22nd, 2027, we will redirect all requests to waterservices.usgs.gov to our previous decommissioning blog post."
+  }
+ ],
+ "nwisweb": {
+  "source": "https://content.govdelivery.com/accounts/USDOIGS/bulletins/42f4818",
+  "source_title": "WDFN Newsletter - Fall 2026",
+  "source_date": "2026-10-20",
+  "quotes": [
+   "Peaks URLs will redirect beginning on January 11th, 2027",
+   "The rating depot will begin redirecting on December 7th",
+   "After February 2027, there will no longer be any access to legacy NWISWeb, NWISMapper, or WaterServices."
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "hydrotools",
+ "version": "4.0.0",
+ "released": "2026-05-22",
+ "archived": null,
+ "downloads_30d": 139,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/d5/33/a3cdd1ce0c567cdf42c9792196e7f970892b03814b29d26f7de4708f9006/hydrotools-4.0.0.tar.gz",
+ "source_root": "hydrotools-4.0.0/",
+ "repo": "https://github.com/NOAA-OWP/hydrotools",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the bundle",
+ "via": null,
+ "summary": "Since 4.0.0 the bundle installs hydrotools.waterdata_client, not the old nwis_client.",
+ "fix": "If your code imports hydrotools.nwis_client, move it to hydrotools.waterdata_client.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "pyproject.toml",
+   "line": 26,
+   "text": "\"hydrotools.waterdata_client==0.8.2a0\",",
+   "note": "The bundle asks for the new client."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 0
+}

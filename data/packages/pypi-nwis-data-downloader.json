@@ -1,0 +1,45 @@
+{
+ "ecosystem": "PyPI",
+ "name": "nwis-data-downloader",
+ "version": "0.1.2",
+ "released": "2025-12-18",
+ "archived": null,
+ "downloads_30d": 46,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/db/bb/7f543a06cce1bd2aa5346b0e6b9c52fbb37b69b40a6305a203dfb67eeb95/nwis_data_downloader-0.1.2.tar.gz",
+ "source_root": "nwis_data_downloader-0.1.2/",
+ "repo": "https://github.com/Bluerrror/NWIS-Data-Downloader",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the whole package",
+ "via": null,
+ "summary": "The package downloads daily values from the old service. Its repository now builds a package with another name, pynwis, which has the same problem.",
+ "fix": "dataretrieval.waterdata covers daily values.",
+ "note": "",
+ "timeout": {
+  "seconds": 30,
+  "file": "usgs_data_fetcher/fetcher.py",
+  "line": 64,
+  "text": "r = requests.get(url, timeout=30)"
+ },
+ "sites": [
+  {
+   "file": "usgs_data_fetcher/fetcher.py",
+   "line": 55,
+   "text": "\"https://waterservices.usgs.gov/nwis/dv/\"",
+   "note": "The address for all daily values."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "3d66a10",
+  "date": "2026-02-18",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

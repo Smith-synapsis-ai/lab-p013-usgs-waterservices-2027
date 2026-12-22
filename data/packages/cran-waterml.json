@@ -1,0 +1,36 @@
+{
+ "ecosystem": "CRAN",
+ "name": "WaterML",
+ "version": "1.9.8",
+ "released": "2021-04-09",
+ "archived": "2021-09-02",
+ "downloads_30d": 303,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/Archive/WaterML/WaterML_1.9.8.tar.gz",
+ "source_root": "WaterML/",
+ "repo": "https://github.com/jirikadlec2/waterml",
+ "read": "2026-12-22",
+ "grade": "examples",
+ "when": null,
+ "where": "one help page",
+ "via": null,
+ "summary": "Only an example in the help page of GetValues() uses the old service. The function itself works with other WaterML servers.",
+ "fix": "Replace the example address.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/GetValues.R",
+   "line": 59,
+   "text": "#' url <- \"http://waterservices.usgs.gov/nwis/dv/?format=waterml,1.1&sites=10163000&parameterCd=00060\"",
+   "note": "In the example of the help page."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 0
+}

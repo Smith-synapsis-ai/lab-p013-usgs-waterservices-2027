@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "cwms-cli",
+ "version": "1.0.2",
+ "released": "2026-12-14",
+ "archived": null,
+ "downloads_30d": 6564,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/8a/8d/f9421d51433a544c47c70453c07ebe52e8b3780ff0989980bab6540a0e0f/cwms_cli-1.0.2.tar.gz",
+ "source_root": "cwms_cli-1.0.2/",
+ "repo": "https://github.com/HydrologicEngineeringCenter/cwms-cli",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the USGS measurements command",
+ "via": "dataretrieval",
+ "summary": "The USGS time series and ratings commands already use the new API. The measurements command imports dataretrieval.nwis, which raises ImportError in dataretrieval 1.5.0. In 1.4.0 the function that it calls was already switched off.",
+ "fix": "Use waterdata.get_field_measurements(). An older dataretrieval does not help much: in 1.4.0, nwis.get_discharge_measurements() only raises an error that names the new function.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "cwmscli/usgs/getusgs_measurements_cda.py",
+   "line": 11,
+   "text": "from dataretrieval import nwis",
+   "note": "Fails on import with dataretrieval 1.5.0."
+  },
+  {
+   "file": "cwmscli/usgs/getusgs_measurements_cda.py",
+   "line": 597,
+   "text": "df_meas_usgs, meta = nwis.get_discharge_measurements(",
+   "note": "The call that has no old service behind it any more."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "baf8ef7",
+  "date": "2026-12-14",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 5
+}

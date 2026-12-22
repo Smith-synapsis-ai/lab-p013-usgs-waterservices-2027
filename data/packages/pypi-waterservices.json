@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "waterservices",
+ "version": "0.1.1",
+ "released": "2022-04-05",
+ "archived": null,
+ "downloads_30d": 31,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/a0/9f/1b0f9964e66cec5b9bba767036b88e36af02de9c4ad1257f77042a157b2c/waterservices-0.1.1.tar.gz",
+ "source_root": "waterservices-0.1.1/",
+ "repo": "https://github.com/javad-rzvn/waterservices",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the whole package",
+ "via": null,
+ "summary": "The package gets site information from the old service.",
+ "fix": "dataretrieval.waterdata.get_monitoring_locations() covers these data.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "waterservices/nwis/__init__.py",
+   "line": 39,
+   "text": "URL = f\"https://waterservices.usgs.gov/nwis/site/?{filter0}{filter1}{filter2}&{all_filters}\"",
+   "note": "The address for all requests."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "7e26ba9",
+  "date": "2022-04-05",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

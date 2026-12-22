@@ -1,0 +1,333 @@
+{
+ "read": "2026-12-22",
+ "r": {
+  "package": "dataRetrieval",
+  "version": "2.7.28",
+  "released": "2026-12-19",
+  "first_with_error": "2.7.27",
+  "first_with_error_date": "2026-10-14",
+  "table": "https://water.code-pages.usgs.gov/dataRetrieval/articles/Status.html",
+  "table_date": "2026-12-22",
+  "functions": [
+   {
+    "old": "readNWISdv",
+    "host": "waterservices.usgs.gov/nwis/dv",
+    "stops_at": {
+     "file": "R/readNWISdv.R",
+     "line": 86
+    },
+    "official_new": "read_waterdata_daily",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_daily",
+      "file": "R/read_waterdata_daily.R",
+      "line": 87
+     }
+    ],
+    "note": ""
+   },
+   {
+    "old": "readNWISuv",
+    "host": "waterservices.usgs.gov/nwis/iv",
+    "stops_at": {
+     "file": "R/readNWISunit.R",
+     "line": 104
+    },
+    "official_new": "read_waterdata_continuous",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_continuous",
+      "file": "R/read_waterdata_continuous.R",
+      "line": 122
+     }
+    ],
+    "note": "USGS allows at most 3 years of data in one request."
+   },
+   {
+    "old": "readNWISsite",
+    "host": "waterservices.usgs.gov/nwis/site",
+    "stops_at": {
+     "file": "R/readNWISsite.R",
+     "line": 105
+    },
+    "official_new": "read_waterdata_monitoring_location",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_monitoring_location",
+      "file": "R/read_waterdata_monitoring_location.R",
+      "line": 103
+     }
+    ],
+    "note": ""
+   },
+   {
+    "old": "whatNWISsites",
+    "host": "waterservices.usgs.gov/nwis/site",
+    "stops_at": {
+     "file": "R/whatNWISsites.R",
+     "line": 134
+    },
+    "official_new": "read_waterdata_ts_meta",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_ts_meta",
+      "file": "R/read_waterdata_ts_meta.R",
+      "line": 71
+     },
+     {
+      "name": "read_waterdata_monitoring_location",
+      "file": "R/read_waterdata_monitoring_location.R",
+      "line": 103
+     }
+    ],
+    "note": "The error message of the function names read_waterdata_monitoring_location; the USGS table names read_waterdata_ts_meta. The first finds sites, the second finds sites by the data they have."
+   },
+   {
+    "old": "whatNWISdata",
+    "host": "waterservices.usgs.gov/nwis/site",
+    "stops_at": {
+     "file": "R/whatNWISdata.R",
+     "line": 163
+    },
+    "official_new": "read_waterdata_ts_meta, read_waterdata_field_meta, read_waterdata_combined_meta",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_combined_meta",
+      "file": "R/read_waterdata_combined_meta.R",
+      "line": 150
+     },
+     {
+      "name": "read_waterdata_ts_meta",
+      "file": "R/read_waterdata_ts_meta.R",
+      "line": 71
+     },
+     {
+      "name": "read_waterdata_field_meta",
+      "file": "R/read_waterdata_field_meta.R",
+      "line": 71
+     }
+    ],
+    "note": ""
+   },
+   {
+    "old": "readNWISdata",
+    "host": "waterservices.usgs.gov/nwis (any service)",
+    "stops_at": {
+     "file": "R/readNWISdata.R",
+     "line": 176
+    },
+    "official_new": "read_waterdata",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata",
+      "file": "R/read_waterdata.R",
+      "line": 56
+     }
+    ],
+    "note": ""
+   },
+   {
+    "old": "readNWISstat",
+    "host": "waterservices.usgs.gov/nwis/stat",
+    "stops_at": {
+     "file": "R/readNWISunit.R",
+     "line": 472
+    },
+    "official_new": "read_waterdata_stats_por, read_waterdata_stats_daterange",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_stats_por",
+      "file": "R/read_waterdata_stats.R",
+      "line": 126
+     },
+     {
+      "name": "read_waterdata_stats_daterange",
+      "file": "R/read_waterdata_stats.R",
+      "line": 149
+     }
+    ],
+    "note": ""
+   },
+   {
+    "old": "readNWISpeak",
+    "host": "nwis.waterdata.usgs.gov/usa/nwis/peak",
+    "stops_at": {
+     "file": "R/readNWISunit.R",
+     "line": 247
+    },
+    "official_new": "read_waterdata_peaks",
+    "official_available_on": "develop",
+    "new": [
+     {
+      "name": "read_waterdata_peaks",
+      "file": "R/read_waterdata_peaks.R",
+      "line": 78
+     }
+    ],
+    "note": "The USGS table still says \"develop\", but the function has been in the CRAN release since 2.7.25 (May 2026)."
+   },
+   {
+    "old": "readNWISrating",
+    "host": "waterdata.usgs.gov/nwisweb/get_ratings",
+    "stops_at": {
+     "file": "R/readNWISunit.R",
+     "line": 339
+    },
+    "official_new": "read_waterdata_rating",
+    "official_available_on": "develop",
+    "new": [
+     {
+      "name": "read_waterdata_ratings",
+      "file": "R/read_waterdata_ratings.R",
+      "line": 94
+     }
+    ],
+    "note": "The USGS table says \"develop\" and writes the name without the final s. The function in the CRAN release, since 2.7.25 (May 2026), is read_waterdata_ratings."
+   },
+   {
+    "old": "readNWISpCode",
+    "host": "help.waterdata.usgs.gov",
+    "stops_at": {
+     "file": "R/readNWISpCode.R",
+     "line": 128
+    },
+    "official_new": "read_waterdata_parameter_codes",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_parameter_codes",
+      "file": "R/read_waterdata_parameter_codes.R",
+      "line": 51
+     }
+    ],
+    "note": ""
+   },
+   {
+    "old": "readNWISgwl",
+    "host": "",
+    "stops_at": null,
+    "official_new": "read_waterdata_field_measurements",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_field_measurements",
+      "file": "R/read_waterdata_field_measurements.R",
+      "line": 98
+     }
+    ],
+    "note": "The old function is no longer in the package."
+   },
+   {
+    "old": "readNWISmeas",
+    "host": "",
+    "stops_at": null,
+    "official_new": "read_waterdata_field_measurements, read_waterdata_channel",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_field_measurements",
+      "file": "R/read_waterdata_field_measurements.R",
+      "line": 98
+     },
+     {
+      "name": "read_waterdata_channel",
+      "file": "R/read_waterdata_channel.R",
+      "line": 52
+     }
+    ],
+    "note": "The old function is no longer in the package."
+   },
+   {
+    "old": "readNWISqw",
+    "host": "",
+    "stops_at": null,
+    "official_new": "read_waterdata_samples",
+    "official_available_on": "main (CRAN)",
+    "new": [
+     {
+      "name": "read_waterdata_samples",
+      "file": "R/read_waterdata_samples.R",
+      "line": 451
+     }
+    ],
+    "note": "The old function is no longer in the package."
+   }
+  ]
+ },
+ "python": {
+  "package": "dataretrieval",
+  "version": "1.5.0",
+  "released": "2026-12-02",
+  "last_with_nwis": "1.4.0",
+  "last_with_nwis_date": "2026-10-02",
+  "functions": [
+   {
+    "old": "get_dv",
+    "new": "get_daily",
+    "note": ""
+   },
+   {
+    "old": "get_iv",
+    "new": "get_continuous",
+    "note": ""
+   },
+   {
+    "old": "get_info",
+    "new": "get_monitoring_locations",
+    "note": ""
+   },
+   {
+    "old": "what_sites",
+    "new": "get_monitoring_locations",
+    "note": ""
+   },
+   {
+    "old": "get_stats",
+    "new": "get_stats_por, get_stats_date_range",
+    "note": ""
+   },
+   {
+    "old": "get_discharge_peaks",
+    "new": "get_peaks",
+    "note": ""
+   },
+   {
+    "old": "get_ratings",
+    "new": "get_ratings",
+    "note": ""
+   },
+   {
+    "old": "get_record",
+    "new": "the function for the service that you need",
+    "note": "get_record() took the service as an argument: service=\"dv\" is get_daily(), \"iv\" is get_continuous(), \"site\" is get_monitoring_locations(), \"peaks\" is get_peaks()."
+   },
+   {
+    "old": "get_gwlevels",
+    "new": "get_field_measurements, get_continuous, get_daily",
+    "note": "Already switched off in 1.4.0. By hand: get_field_measurements(). By sensor: the other two."
+   },
+   {
+    "old": "get_discharge_measurements",
+    "new": "get_field_measurements",
+    "note": "Already switched off in 1.4.0."
+   },
+   {
+    "old": "get_pmcodes",
+    "new": "get_reference_table",
+    "note": "Already switched off in 1.4.0. Use collection='parameter-codes'."
+   },
+   {
+    "old": "get_qwdata",
+    "new": "get_samples",
+    "note": "Already switched off in 1.4.0."
+   }
+  ]
+ }
+}

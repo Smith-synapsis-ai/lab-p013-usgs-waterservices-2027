@@ -1,0 +1,42 @@
+{
+ "ecosystem": "PyPI",
+ "name": "async-retriever",
+ "version": "0.19.3",
+ "released": "2025-03-07",
+ "archived": null,
+ "downloads_30d": 28075,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/89/25/7e1e31dbe75ea867ce844b769ada515fc50883e2d632a3e6bfe363902003/async_retriever-0.19.3.tar.gz",
+ "source_root": "async_retriever-0.19.3/",
+ "repo": "https://github.com/hyriver/async-retriever",
+ "read": "2026-12-22",
+ "grade": "examples",
+ "when": null,
+ "where": "the documentation of two functions",
+ "via": null,
+ "summary": "Only two examples in the documentation use the old service. Your own calls go to the address that you give.",
+ "fix": "Replace the example address. Check the addresses that your own code gives to the package.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/async_retriever/async_retriever.py",
+   "line": 196,
+   "text": ">>> url = \"https://waterservices.usgs.gov/nwis/site\"",
+   "note": "In an example."
+  },
+  {
+   "file": "src/async_retriever/async_retriever.py",
+   "line": 300,
+   "text": ">>> url = \"https://waterservices.usgs.gov/nwis/site\"",
+   "note": "In an example."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

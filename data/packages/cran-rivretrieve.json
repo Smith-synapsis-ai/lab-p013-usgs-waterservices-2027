@@ -1,0 +1,36 @@
+{
+ "ecosystem": "CRAN",
+ "name": "RivRetrieve",
+ "version": "0.2.0",
+ "released": "2026-08-21",
+ "archived": null,
+ "downloads_30d": 570,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/RivRetrieve_0.2.0.tar.gz",
+ "source_root": "RivRetrieve/",
+ "repo": "https://github.com/Ryan-Riggs/RivRetrieve",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "usa()",
+ "via": null,
+ "summary": "usa() calls the new API through dataRetrieval.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/usa.R",
+   "line": 43,
+   "text": "original_data <- try(read_waterdata_daily(",
+   "note": "Daily values."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 1
+}

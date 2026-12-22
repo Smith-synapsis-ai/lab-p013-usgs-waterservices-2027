@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "RivRetrieve",
+ "version": "0.2.1",
+ "released": "2026-12-16",
+ "archived": null,
+ "downloads_30d": 493,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/6b/80/e4ab188c312b097a8b007421b4743177aaa61cc15b4253121373b860a814/rivretrieve-0.2.1.tar.gz",
+ "source_root": "rivretrieve-0.2.1/",
+ "repo": null,
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS provider",
+ "via": null,
+ "summary": "The download functions use the new API. A maintainer script that rebuilds the station list still has the old address; users are not hit.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/rivretrieve/_internal/providers/usgs_nwis/fetch.py",
+   "line": 67,
+   "text": "_BASE_URL = \"https://api.waterdata.usgs.gov/ogcapi/v1/collections/\"",
+   "note": "The address for downloads."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 5,
+ "new_calls": 16
+}

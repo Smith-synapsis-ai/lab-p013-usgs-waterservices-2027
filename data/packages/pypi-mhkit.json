@@ -1,0 +1,62 @@
+{
+ "ecosystem": "PyPI",
+ "name": "mhkit",
+ "version": "1.1.2",
+ "released": "2026-08-07",
+ "archived": null,
+ "downloads_30d": 2631,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/19/d8/4ce3801b548afc3cb3e4a6cdc739c257aeacde18aa46f6162b56d80eb780/mhkit-1.1.2.tar.gz",
+ "source_root": "mhkit-1.1.2/",
+ "repo": "https://github.com/MHKiT-Software/mhkit-python",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "river.io.usgs.request_usgs_data()",
+ "via": null,
+ "summary": "request_usgs_data() asks the old service for daily and instantaneous values.",
+ "fix": "Ask for /daily and /continuous at api.waterdata.usgs.gov. The answer has another JSON shape, so _read_usgs_json() needs a change too.",
+ "note": "",
+ "timeout": {
+  "seconds": 30,
+  "file": "mhkit/river/io/usgs.py",
+  "line": 144,
+  "text": "timeout = options.get(\"timeout\", 30)  # 30 seconds default timeout"
+ },
+ "sites": [
+  {
+   "file": "mhkit/river/io/usgs.py",
+   "line": 173,
+   "text": "data_url = \"https://waterservices.usgs.gov/nwis/dv\"",
+   "note": "Daily values."
+  },
+  {
+   "file": "mhkit/river/io/usgs.py",
+   "line": 187,
+   "text": "data_url = \"https://waterservices.usgs.gov/nwis/iv\"",
+   "note": "Instantaneous values."
+  }
+ ],
+ "links": [
+  {
+   "url": "https://github.com/MHKiT-Software/MHKiT-Python/issues/467",
+   "label": "Issue: WaterServices endpoints will stop working",
+   "state": "open"
+  },
+  {
+   "url": "https://github.com/MHKiT-Software/MHKiT-Python/pull/472",
+   "label": "Pull request: migrate USGS requests to the new API",
+   "state": "open"
+  }
+ ],
+ "dev": {
+  "commit": "6bad8fe",
+  "date": "2026-08-07",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

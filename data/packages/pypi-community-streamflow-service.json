@@ -1,0 +1,45 @@
+{
+ "ecosystem": "PyPI",
+ "name": "community-streamflow-service",
+ "version": "0.4.0",
+ "released": "2026-07-24",
+ "archived": null,
+ "downloads_30d": 47,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/4a/bf/a3b1641de0d9669f760dd14f358cce5327d24435e53967a6b18ef8c2d0f6/community_streamflow_service-0.4.0.tar.gz",
+ "source_root": "community_streamflow_service-0.4.0/",
+ "repo": "https://github.com/DarriEy/CSFS",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the USGS connector",
+ "via": null,
+ "summary": "The connector for USGS gauges uses the old service for stations and flow. The connectors for other countries do not use it.",
+ "fix": "Point the connector at the monitoring-locations and continuous collections of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": {
+  "seconds": 60,
+  "file": "src/csfs/connectors/base.py",
+  "line": 53,
+  "text": "timeout=httpx.Timeout(60.0, connect=10.0),"
+ },
+ "sites": [
+  {
+   "file": "src/csfs/connectors/usgs.py",
+   "line": 34,
+   "text": "base_url = \"https://waterservices.usgs.gov/nwis\"",
+   "note": "The address of the connector."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "445e6df",
+  "date": "2026-08-27",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

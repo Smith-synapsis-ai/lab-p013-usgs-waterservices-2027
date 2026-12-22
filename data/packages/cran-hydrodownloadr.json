@@ -1,0 +1,40 @@
+{
+ "ecosystem": "CRAN",
+ "name": "hydrodownloadR",
+ "version": "0.1.5",
+ "released": "2026-09-14",
+ "archived": null,
+ "downloads_30d": 417,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/hydrodownloadR_0.1.5.tar.gz",
+ "source_root": "hydrodownloadR/",
+ "repo": "https://github.com/bafg-bund/hydrodownloadR",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "daily time series of the USGS provider",
+ "via": "dataRetrieval",
+ "summary": "The station list already uses the new API, but timeseries() for the USGS provider calls readNWISdv(), which stops with an error in dataRetrieval 2.7.27 and later.",
+ "fix": "Call dataRetrieval::read_waterdata_daily() in timeseries(), as the package already does for the station list.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/adapter_US_USGS_NWIS.R",
+   "line": 521,
+   "text": "dataRetrieval::readNWISdv(",
+   "note": "Called without override_error = TRUE."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "59ba4fb",
+  "date": "2026-09-14",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 6,
+ "new_calls": 10
+}

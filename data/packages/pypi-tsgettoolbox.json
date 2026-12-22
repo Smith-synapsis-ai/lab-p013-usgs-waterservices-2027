@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "tsgettoolbox",
+ "version": "27.1.1",
+ "released": "2026-11-11",
+ "archived": null,
+ "downloads_30d": 332,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/19/80/e5c860bede73d8e75c6b13ec77757f16802bd46eb579b71263606b1523bc/tsgettoolbox-27.1.1.tar.gz",
+ "source_root": "tsgettoolbox-27.1.1/",
+ "repo": "https://github.com/timcera/tsgettoolbox",
+ "read": "2026-12-22",
+ "grade": "unclear",
+ "when": null,
+ "where": "a copy of ulmo in the package",
+ "via": null,
+ "summary": "Its nwis functions come from a separate package, tsgettoolbox-nwis, which will stop working. The package also has its own copy of ulmo with the old address. We found no command that uses that copy, but a script can import it.",
+ "fix": "Install tsgettoolbox-wdfn and use its functions.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/tsgettoolbox/ulmo/usgs/nwis/core.py",
+   "line": 26,
+   "text": "INSTANTANEOUS_URL = \"https://waterservices.usgs.gov/nwis/iv/\"",
+   "note": "In the copy of ulmo."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 3,
+ "new_calls": 3
+}

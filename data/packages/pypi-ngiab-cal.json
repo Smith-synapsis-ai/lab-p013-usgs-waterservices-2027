@@ -1,0 +1,48 @@
+{
+ "ecosystem": "PyPI",
+ "name": "ngiab-cal",
+ "version": "0.3.4",
+ "released": "2026-04-26",
+ "archived": null,
+ "downloads_30d": 44,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/d8/bd/cc37381ee656e2ba8be9233ed6dffc693ed47da30e9ebe5f3421c43c5142/ngiab_cal-0.3.4.tar.gz",
+ "source_root": "ngiab_cal-0.3.4/",
+ "repo": "https://github.com/CIROH-UA/ngiab-cal",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the download of observed flow",
+ "via": "hydrotools.nwis-client",
+ "summary": "It gets the observed flow through hydrotools.nwis_client, which calls the old service.",
+ "fix": "Use hydrotools.waterdata_client, the successor.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/ngiab_cal/__main__.py",
+   "line": 12,
+   "text": "from hydrotools.nwis_client import IVDataService",
+   "note": "hydrotools.nwis_client 4.1.1 asks https://waterservices.usgs.gov/nwis/iv/ (iv.py, line 99)."
+  },
+  {
+   "file": "src/ngiab_cal/__main__.py",
+   "line": 88,
+   "text": "with IVDataService(cache_filename=FilePaths.hydrotools_cache) as service:",
+   "note": "The download."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "4859c76",
+  "date": "2026-04-26",
+  "state": "same"
+ },
+ "watch": [
+  "hydrotools\\.nwis_client"
+ ],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

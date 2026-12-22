@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "basin3d",
+ "version": "1.4.0",
+ "released": "2026-10-01",
+ "archived": null,
+ "downloads_30d": 191,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/c9/51/9700ee7bae8c3be783309a84a77d544da16f0ed0e2e1c06f9cc581edb9c9/basin3d-1.4.0.tar.gz",
+ "source_root": "basin3d-1.4.0/",
+ "repo": "https://github.com/BASIN-3D/basin3d",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS plugin",
+ "via": null,
+ "summary": "The USGS plugin calls the new API.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "basin3d/plugins/usgs.py",
+   "line": 1198,
+   "text": "location = 'https://api.waterdata.usgs.gov/ogcapi/v0'",
+   "note": "The address for all requests."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 2
+}

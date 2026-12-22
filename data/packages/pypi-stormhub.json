@@ -1,0 +1,64 @@
+{
+ "ecosystem": "PyPI",
+ "name": "stormhub",
+ "version": "0.6.0",
+ "released": "2026-12-01",
+ "archived": null,
+ "downloads_30d": 210,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/ab/2d/4c17e43218fa11b5174757f60e37d10a7012fc97e06da0e3cf38aab7411d/stormhub-0.6.0.tar.gz",
+ "source_root": "stormhub-0.6.0/",
+ "repo": "https://github.com/dewberry/stormhub",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the USGS gage catalog",
+ "via": "dataretrieval",
+ "summary": "The gage catalog uses the old nwis module. The package pins dataretrieval 1.0.11, so it works today and stops at the shutdown.",
+ "fix": "Use the waterdata module for sites, daily values, peaks and statistics, and lift the pin.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "stormhub/hydro/usgs/usgs.py",
+   "line": 11,
+   "text": "from dataretrieval import nwis, NoSitesError",
+   "note": "Imports the old module, which dataretrieval 1.0.11 still has."
+  },
+  {
+   "file": "stormhub/hydro/usgs/usgs.py",
+   "line": 276,
+   "text": "dv = nwis.get_dv(gage_id, startDate, endDate)[0]",
+   "note": "Daily values."
+  },
+  {
+   "file": "stormhub/hydro/usgs/usgs.py",
+   "line": 288,
+   "text": "df = nwis.get_record(service=\"peaks\", sites=[gage_id])",
+   "note": "Annual peaks."
+  },
+  {
+   "file": "stormhub/hydro/usgs/usgs.py",
+   "line": 342,
+   "text": "df = nwis.get_stats(sites=gage_id, parameterCd=\"00060\")[0]",
+   "note": "Statistics."
+  }
+ ],
+ "links": [
+  {
+   "url": "https://github.com/Dewberry/stormhub/issues/37",
+   "label": "Issue: change API to Waterdata API in USGS gage catalog creation",
+   "state": "open"
+  }
+ ],
+ "dev": {
+  "commit": "a38ff1d",
+  "date": "2026-12-01",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 3,
+ "new_calls": 0
+}

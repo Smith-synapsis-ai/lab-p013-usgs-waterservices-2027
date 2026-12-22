@@ -1,0 +1,36 @@
+{
+ "ecosystem": "CRAN",
+ "name": "streamsampler",
+ "version": "0.1.0",
+ "released": "2025-09-23",
+ "archived": null,
+ "downloads_30d": 278,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/streamsampler_0.1.0.tar.gz",
+ "source_root": "streamsampler/",
+ "repo": "https://github.com/Kyle-Hurley/streamsampler",
+ "read": "2026-12-22",
+ "grade": "examples",
+ "when": null,
+ "where": "one vignette",
+ "via": null,
+ "summary": "Only the vignette downloads data with readNWISdv(). R does not run that chunk when it builds the vignette. A reader who copies the code gets an error in dataRetrieval 2.7.27 and later.",
+ "fix": "Use read_waterdata_daily() in the vignette.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "vignettes/streamsampler.Rmd",
+   "line": 47,
+   "text": "daily <- dataRetrieval::readNWISdv(",
+   "note": "In a chunk with eval=FALSE."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 0
+}

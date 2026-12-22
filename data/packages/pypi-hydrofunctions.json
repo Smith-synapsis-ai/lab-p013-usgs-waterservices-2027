@@ -1,0 +1,58 @@
+{
+ "ecosystem": "PyPI",
+ "name": "hydrofunctions",
+ "version": "0.2.4",
+ "released": "2023-06-14",
+ "archived": null,
+ "downloads_30d": 1587,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/e1/fa/56308ce64ea14bee1aa9d75d8a3d0f4aaaf940e07dd0e9d5b868476b9de4/hydrofunctions-0.2.4.tar.gz",
+ "source_root": "hydrofunctions-0.2.4/",
+ "repo": "https://github.com/mroberge/hydrofunctions",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "NWIS(), site_file(), data_catalog() and stats()",
+ "via": null,
+ "summary": "The main class and the functions for sites and statistics call the old service. peaks(), field_meas() and rating_curve() use the NWISWeb pages, which USGS is also closing.",
+ "fix": "We found no newer release that uses the new API. dataretrieval.waterdata covers daily values, instantaneous values, sites, statistics, peaks and ratings.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/hydrofunctions/hydrofunctions.py",
+   "line": 284,
+   "text": "url = \"https://waterservices.usgs.gov/nwis/\"",
+   "note": "Daily and instantaneous values."
+  },
+  {
+   "file": "src/hydrofunctions/usgs_rdb.py",
+   "line": 238,
+   "text": "\"https://waterservices.usgs.gov/nwis/site/?format=rdb&sites=\"",
+   "note": "Site file."
+  },
+  {
+   "file": "src/hydrofunctions/usgs_rdb.py",
+   "line": 617,
+   "text": "url = \"https://waterservices.usgs.gov/nwis/stat/\"",
+   "note": "Statistics."
+  },
+  {
+   "file": "src/hydrofunctions/usgs_rdb.py",
+   "line": 446,
+   "text": "\"https://nwis.waterdata.usgs.gov/nwis/peak?site_no=\"",
+   "note": "Annual peaks, from an NWISWeb page."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "488c12f",
+  "date": "2024-01-22",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 18,
+ "new_calls": 0
+}

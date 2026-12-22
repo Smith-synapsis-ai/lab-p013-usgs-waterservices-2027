@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "dataretrieval",
+ "version": "1.5.0",
+ "released": "2026-12-02",
+ "archived": null,
+ "downloads_30d": 43158,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/7e/ac/07cc2cc6da20ea2b1389ebd417e6aebd124ac75907cc0af7a10741354c79/dataretrieval-1.5.0.tar.gz",
+ "source_root": "dataretrieval-1.5.0/",
+ "repo": "https://github.com/DOI-USGS/dataretrieval-python",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the library itself",
+ "via": null,
+ "summary": "The waterdata module calls the new API. The old nwis module is gone since version 1.5.0: importing it raises ImportError.",
+ "fix": "Use dataretrieval.waterdata. As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "dataretrieval/nwis.py",
+   "line": 15,
+   "text": "raise ImportError(_NWIS_REMOVED_MESSAGE)",
+   "note": "Any import of the old module ends here."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 6,
+ "new_calls": 120
+}

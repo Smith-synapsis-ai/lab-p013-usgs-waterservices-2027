@@ -1,0 +1,42 @@
+{
+ "ecosystem": "CRAN",
+ "name": "dataRetrieval",
+ "version": "2.7.28",
+ "released": "2026-12-18",
+ "archived": null,
+ "downloads_30d": 4385,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/dataRetrieval_2.7.28.tar.gz",
+ "source_root": "dataRetrieval/",
+ "repo": "https://github.com/DOI-USGS/dataRetrieval",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the library itself",
+ "via": null,
+ "summary": "The new read_waterdata functions are in the release. The old readNWIS and whatNWIS functions are still there, but since version 2.7.27 they stop with an error unless you set override_error = TRUE. That argument works only until USGS turns the service off.",
+ "fix": "Use the function map of this site to find the new name of each function.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/readNWISdv.R",
+   "line": 86,
+   "text": "stop(",
+   "note": "The old function stops here by default."
+  },
+  {
+   "file": "R/setAccess.R",
+   "line": 56,
+   "text": "pkg.env$dv <- \"https://waterservices.usgs.gov/nwis/dv/\"",
+   "note": "The old address that it used, and still uses with override_error = TRUE."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 10,
+ "new_calls": 14
+}

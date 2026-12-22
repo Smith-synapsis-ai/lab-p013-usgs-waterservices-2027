@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "tsgettoolbox-wdfn",
+ "version": "27.1.1",
+ "released": "2026-11-11",
+ "archived": null,
+ "downloads_30d": 64,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/42/ae/d5b48865cc266703310417cf86af1dad6bd8f2d718be33c614cbaf7956be/tsgettoolbox_wdfn-27.1.1.tar.gz",
+ "source_root": "tsgettoolbox_wdfn-27.1.1/",
+ "repo": "https://github.com/timcera/tsgettoolbox_wdfn",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the whole package",
+ "via": null,
+ "summary": "This package calls the new API. It takes over from tsgettoolbox-nwis.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/tsgettoolbox_wdfn/wdfn.py",
+   "line": 220,
+   "text": "url = f\"https://api.waterdata.usgs.gov/ogcapi/v0/collections/{db_name}/items\"",
+   "note": "The address for the data collections."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 6
+}

@@ -1,0 +1,51 @@
+{
+ "ecosystem": "PyPI",
+ "name": "usgs-mcp",
+ "version": "0.1.2",
+ "released": "2026-11-16",
+ "archived": null,
+ "downloads_30d": 312,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/70/04/d40a32ad7c68da9b9eab79bf1772adc1b27c73eafde7f6867808551c8d9e/usgs_mcp-0.1.2.tar.gz",
+ "source_root": "usgs_mcp-0.1.2/",
+ "repo": "https://github.com/oceanmodeling/ocean-mcp",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the tools of this MCP server",
+ "via": null,
+ "summary": "The server asks the old service for current values, daily values, sites and statistics, and an NWISWeb page for annual peaks.",
+ "fix": "Use the collections of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": {
+  "seconds": 30,
+  "file": "src/usgs_mcp/client.py",
+  "line": 97,
+  "text": "timeout=30.0,"
+ },
+ "sites": [
+  {
+   "file": "src/usgs_mcp/models.py",
+   "line": 3,
+   "text": "USGS_BASE_URL = \"https://waterservices.usgs.gov/nwis\"",
+   "note": "The address for current and daily values, sites and statistics."
+  },
+  {
+   "file": "src/usgs_mcp/models.py",
+   "line": 4,
+   "text": "USGS_PEAK_URL = \"https://nwis.waterdata.usgs.gov/nwis/peak\"",
+   "note": "Annual peaks, from an NWISWeb page."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "b6023b4",
+  "date": "2026-11-24",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

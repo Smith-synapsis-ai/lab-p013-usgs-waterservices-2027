@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "ras-commander",
+ "version": "0.128.0",
+ "released": "2026-12-20",
+ "archived": null,
+ "downloads_30d": 7136,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/44/78/c2a8a34eb9e51d684531ac98b2cfe72b44cda9a601b8a0fa615de9fab312/ras_commander-0.128.0.tar.gz",
+ "source_root": "ras_commander-0.128.0/",
+ "repo": "https://github.com/gpt-cmdr/ras-commander",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS functions",
+ "via": null,
+ "summary": "The USGS functions use dataretrieval.waterdata, the new API.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "ras_commander/usgs/catalog.py",
+   "line": 173,
+   "text": "from dataretrieval import waterdata",
+   "note": "Imports the new module."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 26
+}

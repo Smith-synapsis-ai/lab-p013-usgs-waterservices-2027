@@ -1,0 +1,52 @@
+{
+ "ecosystem": "CRAN",
+ "name": "inldata",
+ "version": "1.2.7",
+ "released": "2024-07-31",
+ "archived": "2025-07-28",
+ "downloads_30d": 177,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/Archive/inldata/inldata_1.2.7.tar.gz",
+ "source_root": "inldata/",
+ "repo": "https://code.usgs.gov/inl/inldata",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the function that rebuilds the datasets",
+ "via": "dataRetrieval",
+ "summary": "The datasets in the package still work. The function that rebuilds them calls old dataRetrieval functions. readNWISpCode() and readNWISsite() stop with an error in version 2.7.27 and later, and readNWISmeas() and readNWISgwl() are no longer in the package.",
+ "fix": "Use read_waterdata_parameter_codes(), read_waterdata_monitoring_location() and read_waterdata_field_measurements().",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/make_datasets.R",
+   "line": 445,
+   "text": "d <- dataRetrieval::readNWISpCode(pcodes)",
+   "note": "Parameter codes."
+  },
+  {
+   "file": "R/make_datasets.R",
+   "line": 958,
+   "text": "d <- dataRetrieval::readNWISsite(siteNumbers = unique(data$site_no))",
+   "note": "Site information."
+  },
+  {
+   "file": "R/make_datasets.R",
+   "line": 1081,
+   "text": "d <- dataRetrieval::readNWISmeas(",
+   "note": "Field measurements; this function no longer exists."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "86d5a32",
+  "date": "2026-12-07",
+  "state": "gone"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

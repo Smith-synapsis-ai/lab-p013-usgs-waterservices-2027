@@ -1,0 +1,57 @@
+{
+ "ecosystem": "PyPI",
+ "name": "symfluence",
+ "version": "0.10.2",
+ "released": "2026-12-18",
+ "archived": null,
+ "downloads_30d": 386,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/e6/39/445bf1f40112c8bf2d85bdef6e6bc0540e7f6d414e04445d5304e820e080/symfluence-0.10.2.tar.gz",
+ "source_root": "symfluence-0.10.2/",
+ "repo": "https://github.com/symfluence-org/SYMFLUENCE",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "USGS streamflow, groundwater and the gauge map",
+ "via": null,
+ "summary": "The USGS handlers for streamflow and groundwater and the list of USGS gauges call the old service. The fallback address of the streamflow handler is on the same service.",
+ "fix": "Use the continuous, daily, field-measurements and monitoring-locations collections of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": {
+  "seconds": 60,
+  "file": "src/symfluence/data/observation/handlers/usgs.py",
+  "line": 148,
+  "text": "response = requests.get(url, timeout=60)"
+ },
+ "sites": [
+  {
+   "file": "src/symfluence/data/observation/handlers/usgs.py",
+   "line": 144,
+   "text": "base_url = \"https://nwis.waterservices.usgs.gov/nwis/iv/\"",
+   "note": "Streamflow."
+  },
+  {
+   "file": "src/symfluence/data/observation/handlers/usgs.py",
+   "line": 313,
+   "text": "url = f\"https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites={station_numeric}&agencyCd=USGS&siteStatus=all\"",
+   "note": "Groundwater levels."
+  },
+  {
+   "file": "src/symfluence/gui/data/gauge_provider.py",
+   "line": 111,
+   "text": "\"https://waterservices.usgs.gov/nwis/site/\"",
+   "note": "List of gauges."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "879462a",
+  "date": "2026-12-18",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 7,
+ "new_calls": 0
+}

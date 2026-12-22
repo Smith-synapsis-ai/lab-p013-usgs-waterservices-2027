@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "searvey",
+ "version": "0.4.2",
+ "released": "2026-08-06",
+ "archived": null,
+ "downloads_30d": 4043,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/26/25/71e08d776e6107ea723778ca4fb1985aeea4f4f62af852fb336e46f36fdf/searvey-0.4.2-py3-none-any.whl",
+ "source_root": "",
+ "repo": "https://github.com/oceanmodeling/searvey",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS module",
+ "via": null,
+ "summary": "The USGS module uses dataretrieval.waterdata, the new API.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "searvey/usgs.py",
+   "line": 20,
+   "text": "from dataretrieval import waterdata",
+   "note": "Imports the new module."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 1
+}

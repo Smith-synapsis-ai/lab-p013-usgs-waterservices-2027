@@ -1,0 +1,54 @@
+{
+ "ecosystem": "PyPI",
+ "name": "pygeohydro",
+ "version": "0.19.4",
+ "released": "2025-05-23",
+ "archived": null,
+ "downloads_30d": 4219,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/0a/c2/274fffa9189bda5eadcac3adcb67dcadfd4c350a55e7e527870aa44130a5/pygeohydro-0.19.4.tar.gz",
+ "source_root": "pygeohydro-0.19.4/",
+ "repo": "https://github.com/hyriver/pygeohydro",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the NWIS class",
+ "via": "pygeoogc",
+ "summary": "NWIS().get_info() and NWIS().get_streamflow() call the old service. The address comes from the package pygeoogc. The other data sources of pygeohydro do not use it.",
+ "fix": "For site information and daily values, pynhd 0.20 has a class for the USGS Water Data API. dataretrieval.waterdata is the other way.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/pygeohydro/nwis.py",
+   "line": 133,
+   "text": "url: str = ServiceURL().restful.nwis",
+   "note": "pygeoogc 0.19.5 answers https://waterservices.usgs.gov/nwis here (pygeoogc.py, line 844)."
+  },
+  {
+   "file": "src/pygeohydro/nwis.py",
+   "line": 356,
+   "text": "sites = cls.retrieve_rdb(f\"{cls.url}/site\", payloads)",
+   "note": "Site information."
+  },
+  {
+   "file": "src/pygeohydro/nwis.py",
+   "line": 589,
+   "text": "[f\"{cls.url}/{freq}\"] * len(payloads), [{\"params\": p} for p in payloads]",
+   "note": "Streamflow."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "d716513",
+  "date": "2026-07-12",
+  "state": "same"
+ },
+ "watch": [
+  "restful\\.nwis"
+ ],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

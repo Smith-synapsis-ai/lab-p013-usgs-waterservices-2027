@@ -1,0 +1,45 @@
+{
+ "ecosystem": "PyPI",
+ "name": "pinneapple",
+ "version": "1.1.1",
+ "released": "2026-12-18",
+ "archived": null,
+ "downloads_30d": 668,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/83/9c/33cf00a2b94233867a159ecb44c7cd0e8c3b37f62b5c3dab0a4fea3e54a6/pinneapple-1.1.1.tar.gz",
+ "source_root": "pinneapple-1.1.1/",
+ "repo": "https://github.com/PINNeAPPle-Labs/PINNeAPPle",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the river gauge reader of the digital twin",
+ "via": null,
+ "summary": "fetch_iv() asks the old service for the latest values of a gauge.",
+ "fix": "Use the continuous or latest-continuous collection of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": {
+  "seconds": 10,
+  "file": "src/pinneapple_systems/digital_twin/io/usgs.py",
+  "line": 77,
+  "text": "def fetch_iv(site_id: str, parameter_cd: str = DISCHARGE, period: str = \"P5D\", timeout_s: float = 10.0,"
+ },
+ "sites": [
+  {
+   "file": "src/pinneapple_systems/digital_twin/io/usgs.py",
+   "line": 27,
+   "text": "IV_ENDPOINT = \"https://waterservices.usgs.gov/nwis/iv/\"",
+   "note": "The address of the reader."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "fb3572e1",
+  "date": "2026-12-22",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 3,
+ "new_calls": 0
+}

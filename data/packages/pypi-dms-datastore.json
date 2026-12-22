@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "dms-datastore",
+ "version": "0.4.6",
+ "released": "2025-04-18",
+ "archived": null,
+ "downloads_30d": 33,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/55/30/684ae64f4073a37347f919c8c228fa1a8cf5b1e040efc7aa1f5a03c51b5f/dms_datastore-0.4.6.tar.gz",
+ "source_root": "dms_datastore-0.4.6/",
+ "repo": "https://github.com/CADWRDeltaModeling/dms_datastore",
+ "read": "2026-12-22",
+ "grade": "moved-dev",
+ "when": "shutdown",
+ "where": "download_nwis",
+ "via": null,
+ "summary": "The release on PyPI (0.4.6, April 2025) calls the old service for instantaneous values. The main branch has a new script, download_usgs, that uses the new API, but there is no release with it on PyPI.",
+ "fix": "Install from the repository and use download_usgs. On the main branch, download_nwis still uses the old service for instantaneous values.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "dms_datastore/download_nwis.py",
+   "line": 252,
+   "text": "station_query_base = f\"http://nwis.waterservices.usgs.gov/nwis/iv/?sites={agency_id}&startDT={stime}&endDT={etime}&format=json\"",
+   "note": "Instantaneous values, in the release."
+  }
+ ],
+ "links": [
+  {
+   "url": "https://github.com/CADWRDeltaModeling/dms_datastore/pull/66",
+   "label": "Pull request: migrate the USGS downloader to the Water Data OGC API",
+   "state": "closed"
+  }
+ ],
+ "dev": {
+  "commit": "7b7b3ad",
+  "date": "2026-12-21",
+  "state": "moved"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 3,
+ "new_calls": 0
+}

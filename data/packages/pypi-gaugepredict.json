@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "GaugePredict",
+ "version": "1.0.0",
+ "released": "2026-01-27",
+ "archived": null,
+ "downloads_30d": 50,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/ed/3e/edda4af9ea707827ae1ce9a7c6b9c8a3ff9e1d52d34e883065674a25933e/gaugepredict-1.0.0.tar.gz",
+ "source_root": "gaugepredict-1.0.0/",
+ "repo": "https://github.com/caitlinturner/GaugePredict",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the whole package on a fresh install",
+ "via": "dataretrieval",
+ "summary": "The package imports its downloader at once, and the downloader imports dataretrieval.nwis. With dataretrieval 1.5.0 that raises ImportError.",
+ "fix": "Use waterdata.get_daily() and waterdata.get_monitoring_locations(). As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/GaugePredict/downloader.py",
+   "line": 16,
+   "text": "from dataretrieval import nwis",
+   "note": "Fails on import with dataretrieval 1.5.0."
+  },
+  {
+   "file": "src/GaugePredict/downloader.py",
+   "line": 162,
+   "text": "dv = nwis.get_dv(",
+   "note": "Downloads the daily values."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "27f55eb",
+  "date": "2026-01-28",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

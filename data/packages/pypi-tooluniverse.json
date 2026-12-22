@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "tooluniverse",
+ "version": "1.6.4",
+ "released": "2026-12-14",
+ "archived": null,
+ "downloads_30d": 53881,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/a4/2d/dfd8fa3b553c808faeccce53de6cf41662c371432532f763a1e61eb544ae/tooluniverse-1.6.4.tar.gz",
+ "source_root": "tooluniverse-1.6.4/",
+ "repo": "https://github.com/mims-harvard/ToolUniverse",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS water tools",
+ "via": null,
+ "summary": "The USGS water tools call the new API.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/tooluniverse/usgs_water_tool.py",
+   "line": 37,
+   "text": "OGC_API_URL = \"https://api.waterdata.usgs.gov/ogcapi/v1/collections\"",
+   "note": "The address for all requests."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 2
+}

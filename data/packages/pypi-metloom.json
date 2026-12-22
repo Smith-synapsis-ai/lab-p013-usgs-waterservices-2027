@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "metloom",
+ "version": "0.11.0",
+ "released": "2026-12-01",
+ "archived": null,
+ "downloads_30d": 1754,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/70/9a/b6584bcc749e3b6a9cd995b88d4bba8ef7ab061297c996ffddef4bc45369/metloom-0.11.0.tar.gz",
+ "source_root": "metloom-0.11.0/",
+ "repo": "https://github.com/M3Works/metloom",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the USGS point data",
+ "via": null,
+ "summary": "USGSPointData gets its metadata, daily and instantaneous values from the old service. The other data sources of metloom do not use it.",
+ "fix": "Point the class at the monitoring-locations, daily and continuous collections of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "metloom/pointdata/usgs.py",
+   "line": 31,
+   "text": "USGS_URL = \"https://waterservices.usgs.gov/nwis/\"",
+   "note": "The address for all requests of the class."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "f1afa7e",
+  "date": "2026-12-01",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

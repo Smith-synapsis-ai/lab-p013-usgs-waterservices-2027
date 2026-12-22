@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "bmi-nwis",
+ "version": "0.1",
+ "released": "2022-09-14",
+ "archived": null,
+ "downloads_30d": 44,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/f7/48/86a096f7719f231903e6478c75fbc301d96bc3590e7288dbd51a9776cc42/bmi_nwis-0.1-py3-none-any.whl",
+ "source_root": "",
+ "repo": "https://github.com/gantian127/bmi_nwis",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the whole package on a fresh install",
+ "via": "dataretrieval",
+ "summary": "It imports dataretrieval.nwis and sets no upper version limit. With dataretrieval 1.5.0 the import raises ImportError.",
+ "fix": "Use the waterdata module for site information and time series. As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "bmi_nwis/utils.py",
+   "line": 6,
+   "text": "import dataretrieval.nwis as nwis",
+   "note": "Fails on import with dataretrieval 1.5.0."
+  },
+  {
+   "file": "bmi_nwis/utils.py",
+   "line": 64,
+   "text": "ts_df = nwis.get_record(sites=sites, service=service, start=start, end=end, parameterCd=parameterCd, **kwargs)",
+   "note": "Downloads the time series."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "4b7c991",
+  "date": "2025-03-16",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

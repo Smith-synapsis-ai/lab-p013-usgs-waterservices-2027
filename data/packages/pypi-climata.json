@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "climata",
+ "version": "0.5.0",
+ "released": "2017-09-14",
+ "archived": null,
+ "downloads_30d": 229,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/ac/16/0aed9e415ea8093f8198a64b418769fc59ee4e78392f3545db19fdd6d3a8/climata-0.5.0.tar.gz",
+ "source_root": "climata-0.5.0/",
+ "repo": "https://github.com/heigeo/climata",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "climata.usgs",
+ "via": null,
+ "summary": "The classes for daily values, instantaneous values and sites call the old service. The other data sources of climata do not use it.",
+ "fix": "dataretrieval.waterdata covers these data. The newest climata release is from 2017.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "climata/usgs/__init__.py",
+   "line": 37,
+   "text": "return \"http://waterservices.usgs.gov/nwis/%s/\" % self.service",
+   "note": "The address for all USGS classes that use a web service."
+  }
+ ],
+ "links": [
+  {
+   "url": "https://github.com/heigeo/climata/issues/20",
+   "label": "Issue: USGS WaterServices APIs will be decommissioned in early 2027",
+   "state": "open"
+  }
+ ],
+ "dev": {
+  "commit": "2028bdb",
+  "date": "2017-09-14",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

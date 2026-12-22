@@ -1,0 +1,45 @@
+{
+ "ecosystem": "PyPI",
+ "name": "baseflowx",
+ "version": "0.2.2",
+ "released": "2026-08-19",
+ "archived": null,
+ "downloads_30d": 112,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/40/75/a978b73c430162ac2a271622268aa74ad662c93b8e218f2517e1ad408e73/baseflowx-0.2.2.tar.gz",
+ "source_root": "baseflowx-0.2.2/",
+ "repo": "https://github.com/BYU-Hydroinformatics/baseflowx",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "fetch_usgs()",
+ "via": null,
+ "summary": "Only fetch_usgs() calls the old service. The baseflow methods work on your own data.",
+ "fix": "Use the daily collection of api.waterdata.usgs.gov, or waterdata.get_daily() of dataretrieval.",
+ "note": "",
+ "timeout": {
+  "seconds": 60,
+  "file": "baseflowx/io.py",
+  "line": 80,
+  "text": "with urlopen(url, timeout=60) as response:"
+ },
+ "sites": [
+  {
+   "file": "baseflowx/io.py",
+   "line": 18,
+   "text": "_NWIS_DV_URL = 'https://waterservices.usgs.gov/nwis/dv/'",
+   "note": "The address of fetch_usgs()."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "10e6acb",
+  "date": "2026-08-19",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "fetchez",
+ "version": "0.14.1",
+ "released": "2026-12-21",
+ "archived": null,
+ "downloads_30d": 2033,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/86/6e/ab57616c698759fd6d5b53b771f03097c9c44e8601a7da9a45005d560721/fetchez-0.14.1.tar.gz",
+ "source_root": "fetchez-0.14.1/",
+ "repo": "https://github.com/ciresdem/fetchez",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the waterservices module",
+ "via": null,
+ "summary": "The module \"waterservices\" builds its address on the old host. The other modules do not use it.",
+ "fix": "Point the module at the continuous collection of api.waterdata.usgs.gov.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/fetchez/modules/waterservices.py",
+   "line": 28,
+   "text": "WATER_SERVICES_IV_URL = \"https://waterservices.usgs.gov/nwis/iv/?\"",
+   "note": "The address of the module."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "713e9e6",
+  "date": "2026-12-22",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

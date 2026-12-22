@@ -1,0 +1,52 @@
+{
+ "ecosystem": "PyPI",
+ "name": "ulmo",
+ "version": "0.8.8",
+ "released": "2021-09-02",
+ "archived": null,
+ "downloads_30d": 894,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/e3/01/7fe9ed1fe38b801dde2111e58000b7fe829355e29f177ef0c9e289331cfe/ulmo-0.8.8.tar.gz",
+ "source_root": "ulmo-0.8.8/",
+ "repo": "https://github.com/ulmo-dev/ulmo",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "ulmo.usgs.nwis",
+ "via": null,
+ "summary": "get_sites() and get_site_data() of ulmo.usgs.nwis call the old service. The other data sources of ulmo do not use it.",
+ "fix": "dataretrieval.waterdata covers sites, daily values and instantaneous values.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "ulmo/usgs/nwis/core.py",
+   "line": 27,
+   "text": "INSTANTANEOUS_URL = \"http://waterservices.usgs.gov/nwis/iv/\"",
+   "note": "Instantaneous values."
+  },
+  {
+   "file": "ulmo/usgs/nwis/core.py",
+   "line": 28,
+   "text": "DAILY_URL = \"http://waterservices.usgs.gov/nwis/dv/\"",
+   "note": "Daily values."
+  }
+ ],
+ "links": [
+  {
+   "url": "https://github.com/ulmo-dev/ulmo/issues/224",
+   "label": "Issue: USGS WaterServices APIs will be decommissioned early 2027",
+   "state": "open"
+  }
+ ],
+ "dev": {
+  "commit": "63371c3",
+  "date": "2023-06-02",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 3,
+ "new_calls": 0
+}

@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "flowfreq",
+ "version": "0.34.0",
+ "released": "2026-12-20",
+ "archived": null,
+ "downloads_30d": 1698,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/57/fd/37a6ff502b00a5d63addbcb599171122ca69bfe01be3e73ac2e134ac1559/flowfreq-0.34.0.tar.gz",
+ "source_root": "flowfreq-0.34.0/",
+ "repo": "https://github.com/pinhead001/flowfreq",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the USGS downloads",
+ "via": null,
+ "summary": "The new API is the default. The old services are still there as an option, backend=\"nwis-legacy\", which will stop.",
+ "fix": "Do not use backend=\"nwis-legacy\" after 22 February 2027.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "flowfreq/peak_sources.py",
+   "line": 401,
+   "text": "DEFAULT_BACKEND = WaterDataApiBackend.name",
+   "note": "The default."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 7,
+ "new_calls": 6
+}

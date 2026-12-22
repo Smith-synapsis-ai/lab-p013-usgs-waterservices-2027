@@ -1,0 +1,52 @@
+{
+ "ecosystem": "PyPI",
+ "name": "ILAMB",
+ "version": "2.7.3",
+ "released": "2026-01-08",
+ "archived": null,
+ "downloads_30d": 239,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/06/eb/bfaef69c5776b70eea43d041413a96db1f1a7fa8f6cdf41ac90118e5949d/ilamb-2.7.3.tar.gz",
+ "source_root": "ilamb-2.7.3/",
+ "repo": "https://github.com/rubisco-sfa/ILAMB",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the USGS watershed comparison",
+ "via": "dataretrieval",
+ "summary": "Only the optional USGS part is hit. It imports dataretrieval.nwis, which raises ImportError in version 1.5.0. The ilamb-run script catches any error of one of these imports, so there the point results are switched off without a message.",
+ "fix": "Use waterdata.get_daily() and waterdata.get_monitoring_locations(). As a stopgap until 22 February 2027, install dataretrieval 1.4.0 or older: pip install \"dataretrieval<=1.4.0\".",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/ILAMB/ConfUSGS.py",
+   "line": 25,
+   "text": "from dataretrieval import nwis",
+   "note": "Fails on import with dataretrieval 1.5.0."
+  },
+  {
+   "file": "src/ILAMB/ConfUSGS.py",
+   "line": 290,
+   "text": "ref = nwis.get_record(",
+   "note": "Downloads the daily values."
+  },
+  {
+   "file": "src/ILAMB/point_result.py",
+   "line": 11,
+   "text": "from dataretrieval import nwis",
+   "note": "Same import."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "8e58622",
+  "date": "2026-01-22",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

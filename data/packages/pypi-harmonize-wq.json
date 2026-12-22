@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "harmonize-wq",
+ "version": "0.6.1",
+ "released": "2026-08-11",
+ "archived": null,
+ "downloads_30d": 49,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/55/9b/18b6920147a2bf7cc64700d442662b11938e2cecd1a57642d02ae153b595/harmonize_wq-0.6.1.tar.gz",
+ "source_root": "harmonize_wq-0.6.1/",
+ "repo": "https://github.com/USEPA/harmonize-wq",
+ "read": "2026-12-22",
+ "grade": "not-affected",
+ "when": null,
+ "where": "water-quality data only",
+ "via": null,
+ "summary": "It uses dataretrieval only for the Water Quality Portal, which is another service.",
+ "fix": "Nothing.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "harmonize_wq/wrangle.py",
+   "line": 6,
+   "text": "from dataretrieval import wqp",
+   "note": "Imports the Water Quality Portal module."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 0
+}

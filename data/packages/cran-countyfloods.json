@@ -1,0 +1,48 @@
+{
+ "ecosystem": "CRAN",
+ "name": "countyfloods",
+ "version": "0.1.0",
+ "released": "2017-10-26",
+ "archived": "2022-05-09",
+ "downloads_30d": 43,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/Archive/countyfloods/countyfloods_0.1.0.tar.gz",
+ "source_root": "countyfloods/",
+ "repo": null,
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the functions that download gage data",
+ "via": "dataRetrieval",
+ "summary": "The functions that find gages and download their flow call whatNWISsites(), readNWISsite(), readNWISdv() and readNWISpeak(), which stop with an error in dataRetrieval 2.7.27 and later.",
+ "fix": "Use read_waterdata_monitoring_location(), read_waterdata_daily() and read_waterdata_peaks().",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/get_data.R",
+   "line": 110,
+   "text": "gages <- dataRetrieval::whatNWISsites(countyCd = county_cd,",
+   "note": "Finds the gages of a county."
+  },
+  {
+   "file": "R/get_data.R",
+   "line": 157,
+   "text": "dataRetrieval::readNWISdv(siteNumber = x, parameterCd = \"00060\",",
+   "note": "Downloads the daily flow."
+  },
+  {
+   "file": "R/flood_val.R",
+   "line": 34,
+   "text": "peaks <- suppressWarnings(dataRetrieval::readNWISpeak(siteNumbers = site_no, convertType = FALSE))",
+   "note": "Downloads the annual peaks."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

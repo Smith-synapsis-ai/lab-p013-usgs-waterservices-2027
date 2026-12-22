@@ -1,0 +1,46 @@
+{
+ "ecosystem": "PyPI",
+ "name": "ngiab_eval",
+ "version": "0.3.0",
+ "released": "2026-10-29",
+ "archived": null,
+ "downloads_30d": 86,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/04/b2/323490216f748b25c2a98938ef9f90cc473137a05feaa88c93e3c0515630/ngiab_eval-0.3.0.tar.gz",
+ "source_root": "ngiab_eval-0.3.0/",
+ "repo": "https://github.com/JoshCu/ngiab_eval",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the whole package on a fresh install",
+ "via": "dataretrieval",
+ "summary": "It imports dataretrieval.nwis at the top and asks for dataretrieval 1.4.0 or newer. With 1.5.0 the import raises ImportError. Of the releases on PyPI on 22 December 2026, only 1.4.0 fits.",
+ "fix": "Use waterdata.get_continuous() instead of nwis.get_record(service=\"iv\"). As a stopgap until 22 February 2027, install dataretrieval 1.4.0.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "ngiab_eval/core.py",
+   "line": 18,
+   "text": "from dataretrieval import nwis",
+   "note": "Fails on import with dataretrieval 1.5.0."
+  },
+  {
+   "file": "ngiab_eval/core.py",
+   "line": 212,
+   "text": "dfo_usgs = nwis.get_record(",
+   "note": "Downloads the observed flow."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "6fc2a85",
+  "date": "2026-11-18",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

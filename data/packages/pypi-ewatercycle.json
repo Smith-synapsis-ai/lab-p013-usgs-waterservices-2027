@@ -1,0 +1,48 @@
+{
+ "ecosystem": "PyPI",
+ "name": "ewatercycle",
+ "version": "2.6.0",
+ "released": "2026-09-16",
+ "archived": null,
+ "downloads_30d": 214,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/d3/35/2952f8651e6d093be478eab8c318437e90fca2fefa48b145ab57551c2446/ewatercycle-2.6.0.tar.gz",
+ "source_root": "ewatercycle-2.6.0/",
+ "repo": "https://github.com/eWaterCycle/ewatercycle",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "observation.usgs.get_usgs_data()",
+ "via": "pyoos",
+ "summary": "get_usgs_data() uses the package pyoos, which calls the old service. The rest of eWaterCycle is not hit.",
+ "fix": "Replace pyoos with dataretrieval.waterdata. The newest pyoos release is from 2017.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/ewatercycle/observation/usgs.py",
+   "line": 6,
+   "text": "from pyoos.collectors.usgs.usgs_rest import UsgsRest",
+   "note": "pyoos 0.8.4 asks http://waterservices.usgs.gov/nwis/iv (pyoos/collectors/usgs/usgs_rest.py, line 12)."
+  },
+  {
+   "file": "src/ewatercycle/observation/usgs.py",
+   "line": 52,
+   "text": "collector = UsgsRest()",
+   "note": "The download."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "0dd432b",
+  "date": "2026-09-16",
+  "state": "same"
+ },
+ "watch": [
+  "usgs_rest import"
+ ],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

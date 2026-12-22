@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "usgs-mbe",
+ "version": "0.1.4",
+ "released": "2021-05-06",
+ "archived": null,
+ "downloads_30d": 33,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/67/e4/272ba31c4b0111f5242612759be503e8d6eacf26d31b11ad6e64aff3e226/usgs_mbe-0.1.4.tar.gz",
+ "source_root": "usgs_mbe-0.1.4/",
+ "repo": "https://github.com/NickBenthem/ADCP-Moving-Bed-Extraction",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "nwisweb",
+ "where": "the download of field measurements",
+ "via": null,
+ "summary": "The package reads field measurements from an NWISWeb page, which USGS is closing.",
+ "fix": "Use waterdata.get_field_measurements() of dataretrieval, or the field-measurements collection.",
+ "note": "These pages are part of NWISWeb, not of WaterServices. USGS closes both by the end of February 2027. We could not test the page: USGS refuses our program there.",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "usgs_mbe/main.py",
+   "line": 85,
+   "text": "url = f\"https://waterdata.usgs.gov/nwis/measurements?site_no={site_id}&agency_cd=USGS&format=rdb_expanded\"",
+   "note": "Field measurements, from an NWISWeb page."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "df64ace",
+  "date": "2021-05-06",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

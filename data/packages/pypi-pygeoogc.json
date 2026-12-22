@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "pygeoogc",
+ "version": "0.19.5",
+ "released": "2026-10-24",
+ "archived": null,
+ "downloads_30d": 27999,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/18/d2/3305d962aefdafb7ecebce7120317a57ec2bff51e0072b7d3c563745a927/pygeoogc-0.19.5.tar.gz",
+ "source_root": "pygeoogc-0.19.5/",
+ "repo": "https://github.com/hyriver/pygeoogc",
+ "read": "2026-12-22",
+ "grade": "not-affected",
+ "when": null,
+ "where": "a list of addresses",
+ "via": null,
+ "summary": "It only has the old address in a list for other packages, and does not call it. pygeohydro does.",
+ "fix": "Nothing here. See pygeohydro.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/pygeoogc/pygeoogc.py",
+   "line": 844,
+   "text": "nwis: str = \"https://waterservices.usgs.gov/nwis\"",
+   "note": "The address that pygeohydro uses."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}

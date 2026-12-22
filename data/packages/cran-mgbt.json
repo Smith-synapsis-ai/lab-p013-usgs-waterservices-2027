@@ -1,0 +1,60 @@
+{
+ "ecosystem": "CRAN",
+ "name": "MGBT",
+ "version": "1.1.8",
+ "released": "2026-10-05",
+ "archived": null,
+ "downloads_30d": 652,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/MGBT_1.1.8.tar.gz",
+ "source_root": "MGBT/",
+ "repo": null,
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the functions that download peaks and daily values",
+ "via": "dataRetrieval",
+ "summary": "ratioPeakMax1Day(), jointPeaks(), plotPeaks_batch() and readNWISwatstore() call readNWISpeak(), readNWISdv() or readNWISsite(). These stop with an error in dataRetrieval 2.7.27 and later. jointPeaks() hides the error and reports a \"possible internet hickup\". The low-outlier test itself works on your own data.",
+ "fix": "Use read_waterdata_peaks(), read_waterdata_daily() and read_waterdata_monitoring_location(). The code depends on the old column names (peak_va, peak_dt), so these need a translation too.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/ratioPeakMax1Day.R",
+   "line": 21,
+   "text": "dv <- dataRetrieval::readNWISdv(  siteNumber, parameterCd=\"00060\", ...)",
+   "note": "Daily values."
+  },
+  {
+   "file": "R/ratioPeakMax1Day.R",
+   "line": 59,
+   "text": "pk <- dataRetrieval::readNWISpeak(siteNumber, convertType=FALSE  )",
+   "note": "Annual peaks."
+  },
+  {
+   "file": "R/jointPeaks.R",
+   "line": 8,
+   "text": "try( PK1 <- dataRetrieval::readNWISpeak(Asite_no, convert=FALSE), silent=TRUE)",
+   "note": "The error is caught, so the function returns NULL."
+  },
+  {
+   "file": "R/plotPeaks_batch.R",
+   "line": 20,
+   "text": "pk <- dataRetrieval::readNWISpeak(site, convert=FALSE)",
+   "note": "Annual peaks."
+  },
+  {
+   "file": "R/readNWISwatstore.R",
+   "line": 26,
+   "text": "pkall <- dataRetrieval::readNWISpeak(site, convert=FALSE)",
+   "note": "Annual peaks."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 14,
+ "new_calls": 0
+}

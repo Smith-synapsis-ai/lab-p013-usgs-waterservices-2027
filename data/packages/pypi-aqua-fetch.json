@@ -1,0 +1,52 @@
+{
+ "ecosystem": "PyPI",
+ "name": "aqua-fetch",
+ "version": "1.2.1",
+ "released": "2026-10-12",
+ "archived": null,
+ "downloads_30d": 476,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/75/a9/ab4298d6b2bdd2f97d271836277a24e4ea6d0fa608af4422172629ac5771/aqua_fetch-1.2.1.tar.gz",
+ "source_root": "aqua_fetch-1.2.1/",
+ "repo": "https://github.com/hyex-research/AquaFetch",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the functions that download USGS flow",
+ "via": null,
+ "summary": "The download functions for daily and hourly flow and for site data call the old service. Datasets that are already on your disk, and the other sources, are not hit.",
+ "fix": "dataretrieval.waterdata covers daily values, continuous values and sites.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "aqua_fetch/rr/_usgs.py",
+   "line": 880,
+   "text": "\"https://waterservices.usgs.gov/nwis/dv\",",
+   "note": "Daily flow."
+  },
+  {
+   "file": "aqua_fetch/rr/_usgs.py",
+   "line": 1068,
+   "text": "\"https://waterservices.usgs.gov/nwis/iv\",",
+   "note": "Hourly flow."
+  },
+  {
+   "file": "aqua_fetch/rr/_usgs.py",
+   "line": 1052,
+   "text": "'https://waterservices.usgs.gov/nwis/site',",
+   "note": "Site data."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "ce09f86",
+  "date": "2026-10-12",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

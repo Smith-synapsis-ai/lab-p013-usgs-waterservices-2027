@@ -1,0 +1,42 @@
+{
+ "ecosystem": "CRAN",
+ "name": "waterData",
+ "version": "1.0.8",
+ "released": "2017-04-28",
+ "archived": "2025-06-13",
+ "downloads_30d": 181,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/Archive/waterData/waterData_1.0.8.tar.gz",
+ "source_root": "waterData/",
+ "repo": null,
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "importDVs() and siteInfo()",
+ "via": null,
+ "summary": "importDVs() gets daily values, and siteInfo() gets site information, from the old service. The plots and statistics work on data that you already have.",
+ "fix": "Use read_waterdata_daily() and read_waterdata_monitoring_location() of dataRetrieval.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/importDVs.R",
+   "line": 113,
+   "text": "base_url <- \"https://waterservices.usgs.gov/nwis/dv/?format=waterml,2.0\"",
+   "note": "Daily values."
+  },
+  {
+   "file": "R/importDVs.R",
+   "line": 489,
+   "text": "base_url <-\"https://waterservices.usgs.gov/nwis/site?format=mapper&sites=\"",
+   "note": "Site information."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

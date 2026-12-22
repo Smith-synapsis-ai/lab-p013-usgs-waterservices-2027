@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "metpx-sr3",
+ "version": "3.4.0",
+ "released": "2026-11-30",
+ "archived": null,
+ "downloads_30d": 1083,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/68/a1/8c3d7407e539695bd203fe53a14c15a7961f8e1deaa36444f5611ca60d0e/metpx_sr3-3.4.0-py3-none-any.whl",
+ "source_root": "",
+ "repo": "https://github.com/MetPX/sarracenia",
+ "read": "2026-12-22",
+ "grade": "examples",
+ "when": null,
+ "where": "the example of the USGS poll plugin",
+ "via": null,
+ "summary": "The plugin asks the address that you set as pollUrl. The example in its documentation has the old address, so a configuration copied from it will stop.",
+ "fix": "Set pollUrl to an address of the new API, and check the code that reads the files: the new API does not return WaterML.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "sarracenia/flowcb/poll/usgs.py",
+   "line": 10,
+   "text": "pollUrl http://waterservices.usgs.gov/nwis/iv/?format=waterml,2.0&indent=on&site={0:}&period=PT3H&parameterCd=00060,00065,00011",
+   "note": "In the usage text."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 4,
+ "new_calls": 0
+}

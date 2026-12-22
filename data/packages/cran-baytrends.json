@@ -1,0 +1,36 @@
+{
+ "ecosystem": "CRAN",
+ "name": "baytrends",
+ "version": "2.0.14",
+ "released": "2026-02-24",
+ "archived": null,
+ "downloads_30d": 757,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/baytrends_2.0.14.tar.gz",
+ "source_root": "baytrends/",
+ "repo": "https://github.com/tetratech/baytrends",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "getUSGSflow()",
+ "via": null,
+ "summary": "getUSGSflow() calls the new API through dataRetrieval.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/getUSGSflow.R",
+   "line": 84,
+   "text": "dataRetrieval::read_waterdata_daily(",
+   "note": "Daily values."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 1
+}

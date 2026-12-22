@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "usgs-riverdata",
+ "version": "0.1.2",
+ "released": "2022-04-25",
+ "archived": null,
+ "downloads_30d": 52,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/71/e4/5a83305b659e5fd04cc332d33a5f8c430a83d89cdd6dcf486a3d4cfad6bc/usgs-riverdata-0.1.2.tar.gz",
+ "source_root": "usgs-riverdata-0.1.2/",
+ "repo": "https://github.com/wdfrench13/usgs-waterdata",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the whole package",
+ "via": null,
+ "summary": "The package downloads instantaneous values from the old service.",
+ "fix": "dataretrieval.waterdata.get_continuous() covers these data.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "usgs_riverdata/__init__.py",
+   "line": 45,
+   "text": "self._base_url = \"http://waterservices.usgs.gov/nwis/iv/\"",
+   "note": "The address for all requests."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "ffe2b44",
+  "date": "2022-04-24",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 3,
+ "new_calls": 0
+}

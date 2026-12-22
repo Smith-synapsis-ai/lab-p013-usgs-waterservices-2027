@@ -1,0 +1,7 @@
+The data in data/ (grades and notes) and the texts of the site are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Smith Lab, Synapsis Analytics, https://smith-synapsis-ai.github.io/lab-p013-usgs-waterservices-2027/
+
+The fields "text" quote single lines of code from the packages named in each file. Those lines belong to their
+packages and keep the licenses of those packages.

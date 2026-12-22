@@ -1,0 +1,36 @@
+{
+ "ecosystem": "PyPI",
+ "name": "pynhd",
+ "version": "0.20.0",
+ "released": "2026-04-05",
+ "archived": null,
+ "downloads_30d": 10262,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/cd/de/9a3ea72d4aa76d01a5460138f16ba6d5e65fedb4ecfc5136335ea34b6de6/pynhd-0.20.0.tar.gz",
+ "source_root": "pynhd-0.20.0/",
+ "repo": "https://github.com/hyriver/pynhd",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "the NWIS class",
+ "via": null,
+ "summary": "The NWIS class calls the new API.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "pygeohydro 0.19.4 asks for a pynhd older than 0.20, so an environment with pygeohydro has an older pynhd.",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/pynhd/ogcapi.py",
+   "line": 811,
+   "text": "prod_url=\"https://api.waterdata.usgs.gov/ogcapi/v0\",",
+   "note": "The address for all requests."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 4
+}

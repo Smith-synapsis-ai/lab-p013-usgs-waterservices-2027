@@ -1,0 +1,42 @@
+{
+ "ecosystem": "CRAN",
+ "name": "EcoHydRology",
+ "version": "0.4.12.1",
+ "released": "2018-09-24",
+ "archived": "2022-05-25",
+ "downloads_30d": 99,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/Archive/EcoHydRology/EcoHydRology_0.4.12.1.tar.gz",
+ "source_root": "EcoHydRology/",
+ "repo": null,
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "nwisweb",
+ "where": "get_usgs_gage()",
+ "via": null,
+ "summary": "get_usgs_gage() reads NWISWeb pages of nwis.waterdata.usgs.gov and waterdata.usgs.gov, which USGS is closing.",
+ "fix": "Use read_waterdata_daily() and read_waterdata_monitoring_location() of dataRetrieval.",
+ "note": "These pages are part of NWISWeb, not of WaterServices. USGS closes both by the end of February 2027. We could not test the page: USGS refuses our program there.",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/get_usgs_gage.R",
+   "line": 22,
+   "text": "url = paste(\"http://nwis.waterdata.usgs.gov/nwis/dv?cb_00060=on&format=rdb&begin_date=\",begin_date,\"&end_date=\",end_date,\"&site_no=\", flowgage_id, sep = \"\")",
+   "note": "Daily flow, from an NWISWeb page."
+  },
+  {
+   "file": "R/get_usgs_gage.R",
+   "line": 6,
+   "text": "url = paste(\"http://waterdata.usgs.gov/nwis/inventory?search_site_no=\", flowgage_id, \"&search_site_no_match_type=exact&sort_key=site_no&group_key=NONE&format=sitefile_output&sitefile_output_format=rdb&column_name=station",
+   "note": "Drainage area, from an NWISWeb page."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

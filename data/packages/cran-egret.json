@@ -1,0 +1,42 @@
+{
+ "ecosystem": "CRAN",
+ "name": "EGRET",
+ "version": "3.0.12",
+ "released": "2026-07-29",
+ "archived": null,
+ "downloads_30d": 1093,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/EGRET_3.0.12.tar.gz",
+ "source_root": "EGRET/",
+ "repo": "https://github.com/DOI-USGS/EGRET",
+ "read": "2026-12-22",
+ "grade": "moved",
+ "when": null,
+ "where": "readNWISDaily(), readNWISSample() and readNWISInfo()",
+ "via": null,
+ "summary": "The three functions keep their old names, but they call the new API through dataRetrieval.",
+ "fix": "Nothing, if you use this release or a newer one.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/readNWISDaily.r",
+   "line": 71,
+   "text": "daily_data <- suppressMessages(dataRetrieval::read_waterdata_daily(",
+   "note": "Daily values."
+  },
+  {
+   "file": "R/readNWISSample.R",
+   "line": 74,
+   "text": "data <- suppressMessages(do.call(dataRetrieval::read_waterdata_samples, args))",
+   "note": "Water-quality samples."
+  }
+ ],
+ "links": [],
+ "dev": null,
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 0,
+ "new_calls": 4
+}

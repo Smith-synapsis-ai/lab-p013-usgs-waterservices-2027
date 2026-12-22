@@ -1,0 +1,52 @@
+{
+ "ecosystem": "CRAN",
+ "name": "whitewater",
+ "version": "0.1.4",
+ "released": "2026-02-03",
+ "archived": null,
+ "downloads_30d": 434,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://cran.r-project.org/src/contrib/whitewater_0.1.4.tar.gz",
+ "source_root": "whitewater/",
+ "repo": "https://github.com/joshualerickson/whitewater",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "now",
+ "where": "the USGS download functions",
+ "via": "dataRetrieval",
+ "summary": "ww_dvUSGS() and the peak functions call readNWISdv(), readNWISsite() and readNWISpeak(), which stop with an error in dataRetrieval 2.7.27 and later. The instantaneous-value functions build the old address themselves and work until the shutdown.",
+ "fix": "Use read_waterdata_daily(), read_waterdata_monitoring_location(), read_waterdata_peaks() and, for the instantaneous values, read_waterdata_continuous().",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "R/download_USGS.R",
+   "line": 156,
+   "text": "gage_data <- readNWISdv(siteNumbers = site_no,",
+   "note": "Daily values, for ww_dvUSGS()."
+  },
+  {
+   "file": "R/download_USGS.R",
+   "line": 1019,
+   "text": "final_data <- dataRetrieval::readNWISpeak(site_no)%>% select(peak_va, peak_dt, site_no) %>%",
+   "note": "Annual peaks."
+  },
+  {
+   "file": "R/download_USGS.R",
+   "line": 917,
+   "text": "\"https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=\",",
+   "note": "Instantaneous values, directly from the old service."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "5164724",
+  "date": "2026-02-17",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 35,
+ "new_calls": 0
+}

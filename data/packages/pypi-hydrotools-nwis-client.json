@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "hydrotools.nwis-client",
+ "version": "4.1.1",
+ "released": "2026-05-22",
+ "archived": null,
+ "downloads_30d": 1750,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/52/aa/1b5ddeb58aeaff4dfbb710a4b520b46c6ba16499405b239572b9dfbe5814/hydrotools_nwis_client-4.1.1.tar.gz",
+ "source_root": "hydrotools_nwis_client-4.1.1/",
+ "repo": "https://github.com/NOAA-OWP/hydrotools",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "shutdown",
+ "where": "the whole package",
+ "via": null,
+ "summary": "IVDataService calls the old service. The package is deprecated: it warns that the shutdown will break it, and names its successor.",
+ "fix": "Move to hydrotools.waterdata_client, as the package itself says.",
+ "note": "",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "src/hydrotools/nwis_client/iv.py",
+   "line": 99,
+   "text": "\"https://waterservices.usgs.gov/nwis/iv/\",",
+   "note": "The address for all requests."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "b68c73b",
+  "date": "2026-08-12",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 2,
+ "new_calls": 0
+}

@@ -1,0 +1,40 @@
+{
+ "ecosystem": "PyPI",
+ "name": "hydrodatasource",
+ "version": "0.3.0",
+ "released": "2026-08-15",
+ "archived": null,
+ "downloads_30d": 331,
+ "downloads_read": "2026-12-22",
+ "source_url": "https://files.pythonhosted.org/packages/ce/3e/9da380e1115aa193fe27420dfa234a7b3bc45d4d0a1c01c3c6d466306e82/hydrodatasource-0.3.0.tar.gz",
+ "source_root": "hydrodatasource-0.3.0/",
+ "repo": "https://github.com/iHeadWater/hydrodatasource",
+ "read": "2026-12-22",
+ "grade": "breaks",
+ "when": "nwisweb",
+ "where": "the download of GAGES-II streamflow",
+ "via": null,
+ "summary": "The reader for GAGES-II downloads daily flow from an NWISWeb page, which USGS is closing.",
+ "fix": "dataretrieval, which the package already asks for, has waterdata.get_daily().",
+ "note": "These pages are part of NWISWeb, not of WaterServices. USGS closes both by the end of February 2027. We could not test the page: USGS refuses our program there.",
+ "timeout": null,
+ "sites": [
+  {
+   "file": "hydrodatasource/reader/gages.py",
+   "line": 100,
+   "text": "usgs_streamflow_url = \"https://waterdata.usgs.gov/nwis/dv?cb_00060=on&format=rdb&site_no={}&referred_module=sw&period=&begin_date={}-{}-{}&end_date={}-{}-{}\"",
+   "note": "Daily flow, from an NWISWeb page."
+  }
+ ],
+ "links": [],
+ "dev": {
+  "commit": "d248c71",
+  "date": "2026-08-15",
+  "state": "same"
+ },
+ "watch": [],
+ "latest": null,
+ "moved_in": null,
+ "old_calls": 1,
+ "new_calls": 0
+}
