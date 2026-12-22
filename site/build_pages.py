@@ -373,7 +373,7 @@ def about_page(data) -> str:
 <li>We looked for packages on CRAN that depend on dataRetrieval, for packages in the CRAN mirror on GitHub with the old address in their code, and for Python packages on PyPI that we found with code searches and by name. We downloaded about 120 releases and kept the {len(data["packages"])} that use USGS water data or the old address. This is a selection, not a list of all packages.</li>
 <li>For each package we searched the source of the newest release on CRAN or PyPI for the old address and for the old functions of dataRetrieval and dataretrieval. Smith then read the places and graded the package. The page of a package shows the lines.</li>
 <li>The code was read, not run. We did not install any package.</li>
-<li>For packages that call the old service we also looked at the default branch of their repository, and searched its issues once for “usgs”.</li>
+<li>For packages that call the old service we also looked at the default branch of their repository, and searched its issues for “usgs”, and in busy repositories also for “waterservices”. We may have missed an issue or a pull request.</li>
 <li>Once a day a script looks for new releases. When a new release has none of the old calls and uses the new API, the table says "Uses the new API" with the version and the date, and the page says that nobody has read it yet. For any other new release the page says that it is not read yet.</li>
 </ul>
 <h2 id="limits">Limits</h2>

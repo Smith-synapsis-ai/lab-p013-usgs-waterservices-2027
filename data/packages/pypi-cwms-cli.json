@@ -32,7 +32,18 @@
    "note": "The call that has no old service behind it any more."
   }
  ],
- "links": [],
+ "links": [
+  {
+   "url": "https://github.com/HydrologicEngineeringCenter/cwms-cli/issues/141",
+   "label": "Issue: fix USGS measurements",
+   "state": "open"
+  },
+  {
+   "url": "https://github.com/HydrologicEngineeringCenter/cwms-cli/pull/145",
+   "label": "Pull request: refactor USGS measurements for the new API",
+   "state": "open"
+  }
+ ],
  "dev": {
   "commit": "baf8ef7",
   "date": "2026-12-14",
