@@ -1,14 +1,14 @@
 # Runs NWIS functions of the installed dataRetrieval and records what R prints.
 # Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
-# Usage: Rscript errors_check.R <out.json> <old-service: yes|no>
+# Usage: Rscript errors_check.R <out.json> <old-service: true|false>
 # Each case runs in its own R process, the way a user's script does, so "printed"
 # is R's own top-level output. "message" is conditionMessage() of the same call.
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[1]
-old_service <- identical(args[2], "yes")
+old_service <- identical(args[2], "true")
 
 cases <- list(
-  readNWISdv    = 'readNWISdv("05427718", "00060", "2025-01-01", "2025-01-02")',
+  readNWISdv    = 'readNWISdv("01646500", "00060", "2026-01-01", "2026-01-31")',
   readNWISuv    = 'readNWISuv("05427718", "00060", "2025-01-01", "2025-01-01")',
   readNWISpeak  = 'readNWISpeak("05427718")',
   readNWISrating = 'readNWISrating("05427718", "base")',
@@ -24,6 +24,10 @@ cases <- list(
   readNWISuse   = 'readNWISuse(stateCd = "WI", countyCd = "025")',
   readNGWMNdata = 'readNGWMNdata(service = "providers")',
   readNWISgwl_prefix = 'dataRetrieval::readNWISgwl("434400121275801")',
+  not_loaded    = 'readNWISdv("01646500", "00060", "2026-01-01", "2026-01-31")',
+  readNGWMNlevels = 'readNGWMNlevels("USGS.272838082142201")',
+  readNGWMNsites = 'readNGWMNsites("USGS.272838082142201")',
+  read_wateruse_exists = 'print(is.function(read_wateruse))',
   control_zeroPad = 'print(zeroPad("5427718", 8))',
   control_url = 'print(constructNWISURL("05427718", "00060", "2025-01-01", "2025-01-02", "dv"))',
   control_new_function = 'print(is.function(read_waterdata_daily))'
@@ -36,14 +40,22 @@ if (!errors_by_default) {
   cases <- cases[!grepl("^(readNWIS(dv|uv|peak|rating|stat|data|site|pCode)|whatNWIS)", names(cases))]
   cases$override_on_old_version <- 'readNWISdv("05427718", "00060", "2025-01-01", "2025-01-02", override_error = TRUE)'
 }
+if (version == "2.7.28") {
+  # The new call from the page, word for word. One request to the new API.
+  cases$new_call <- paste(c(
+    'x <- read_waterdata_daily(', '  monitoring_location_id = "USGS-01646500",', '  parameter_code = "00060",',
+    '  statistic_id = "00003",', '  time = c("2026-01-01", "2026-01-31"),', '  skipGeometry = TRUE', ')',
+    'print(nrow(x)); print(names(x)); print(head(as.data.frame(x)[c("time", "value", "statistic_id")], 3))'
+  ), collapse = "\n")
+}
 if (old_service) {
   # One request to the old service, which is due to stay up until 22 Feb 2027.
   cases$override_true <- 'x <- readNWISdv("05427718", "00060", "2025-01-01", "2025-01-02", override_error = TRUE); print(attr(x, "url")); print(x)'
 }
 
-run <- function(code) {
+run <- function(code, load = TRUE) {
   file <- tempfile(fileext = ".R")
-  writeLines(c("library(dataRetrieval)", code), file)
+  writeLines(c(if (load) "library(dataRetrieval)", code), file)
   printed <- suppressWarnings(system2(
     file.path(R.home("bin"), "Rscript"), c("--no-save", "--no-restore", file),
     stdout = TRUE, stderr = TRUE
@@ -55,9 +67,9 @@ run <- function(code) {
 library(dataRetrieval)
 results <- lapply(names(cases), function(name) {
   code <- cases[[name]]
-  r <- run(code)
+  r <- run(code, load = name != "not_loaded")
   message <- NULL
-  if (r$status != 0) {
+  if (r$status != 0 && name != "not_loaded") {
     message <- tryCatch({
       eval(parse(text = code), new.env(parent = globalenv()))
       NA_character_

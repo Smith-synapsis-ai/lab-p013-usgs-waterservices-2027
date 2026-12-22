@@ -4,6 +4,11 @@ name: errors-check
 # Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
 on:
   workflow_dispatch:
+    inputs:
+      old_service:
+        description: "Also send one request to the old USGS service with each library"
+        type: boolean
+        default: false
   push:
     paths:
       - .github/workflows/errors-check.yml
@@ -18,9 +23,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {version: 2.7.26, old_service: "no"}
-          - {version: 2.7.27, old_service: "no"}
-          - {version: 2.7.28, old_service: "yes"}
+          - {version: 2.7.26, old_service: false}
+          - {version: 2.7.27, old_service: false}
+          - {version: 2.7.28, old_service: true}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,11 +46,15 @@ jobs:
             curl -sfLO "https://cran.r-project.org/src/contrib/Archive/dataRetrieval/$file"
           sha256sum "$file"
           R CMD INSTALL "$file"
+          # The way back that the page gives: the same version again, from CRAN, with the page's own command.
+          if [ "$VERSION" = 2.7.26 ]; then
+            Rscript -e 'remove.packages("dataRetrieval"); install.packages("remotes"); remotes::install_version("dataRetrieval", version = "2.7.26")'
+          fi
           Rscript -e 'stopifnot(packageVersion("dataRetrieval") == Sys.getenv("VERSION")); print(packageVersion("dataRetrieval"))'
       - name: Run the calls
         run: |
           date -u
-          Rscript checks/errors_check.R "$RUNNER_TEMP/r-${{ matrix.version }}.json" ${{ matrix.old_service }}
+          Rscript checks/errors_check.R "$RUNNER_TEMP/r-${{ matrix.version }}.json" ${{ matrix.old_service && inputs.old_service || false }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: r-${{ matrix.version }}
@@ -57,9 +66,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: "1.5.0", spec: "dataretrieval==1.5.0", old_service: "no"}
-          - {name: "latest", spec: "dataretrieval", old_service: "no"}
-          - {name: "pinned", spec: "dataretrieval<=1.4.0", old_service: "yes"}
+          - {name: "1.5.0", spec: "dataretrieval==1.5.0", old_service: false}
+          - {name: "latest", spec: "dataretrieval", old_service: false}
+          - {name: "pinned", spec: "dataretrieval<=1.4.0", old_service: true}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,7 +85,7 @@ jobs:
       - name: Run the imports
         run: |
           date -u
-          python checks/errors_check.py "$RUNNER_TEMP/python-${{ matrix.name }}.json" ${{ matrix.old_service }}
+          python checks/errors_check.py "$RUNNER_TEMP/python-${{ matrix.name }}.json" ${{ matrix.old_service && inputs.old_service || false }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-${{ matrix.name }}

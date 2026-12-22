@@ -1,7 +1,7 @@
 """Runs each way to load dataretrieval.nwis and records what Python prints.
 
 Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
-Usage: python errors_check.py <out.json> <old-service: yes|no>
+Usage: python errors_check.py <out.json> <old-service: true|false>
 Each case is a script of its own in a new Python process, the way a user runs it.
 "last_line" is the last line of the traceback.
 """
@@ -12,7 +12,7 @@ import tempfile
 from importlib.metadata import version
 from pathlib import Path
 
-out, old_service = sys.argv[1], sys.argv[2] == "yes"
+out, old_service = sys.argv[1], sys.argv[2] == "true"
 VERSION = version("dataretrieval")
 
 CASES = {
@@ -25,6 +25,25 @@ CASES = {
     "control_waterdata": "from dataretrieval import waterdata\nprint(waterdata.get_daily.__name__)",
     "control_wqp": "from dataretrieval import wqp\nprint(wqp.get_results.__name__)",
 }
+if VERSION == "1.5.0":
+    # The new call from the page, word for word. One request to the new API.
+    CASES["new_call"] = (
+        'from dataretrieval import waterdata\n'
+        'df, md = waterdata.get_daily(\n'
+        '    monitoring_location_id="USGS-01646500",\n'
+        '    parameter_code="00060",\n'
+        '    statistic_id="00003",\n'
+        '    time="2026-01-01/2026-01-31",\n'
+        ')\n'
+        "print(len(df), list(df.columns))\nprint(df[['time', 'value', 'statistic_id']].head(3).to_string())"
+    )
+    # Each new function in the table of the page exists.
+    CASES["new_functions"] = (
+        "from dataretrieval import nwdc, waterdata\n"
+        "names = ['get_daily', 'get_continuous', 'get_monitoring_locations', 'get_stats_por', 'get_stats_date_range',\n"
+        "         'get_peaks', 'get_ratings', 'get_field_measurements', 'get_reference_table', 'get_samples']\n"
+        "print([n for n in names if not callable(getattr(waterdata, n, None))], callable(nwdc.get_wateruse))"
+    )
 if tuple(int(x) for x in VERSION.split(".")[:2]) < (1, 5):
     # These two would send requests to the old service in 1.4.0.
     del CASES["attribute"], CASES["attribute_alias"]
