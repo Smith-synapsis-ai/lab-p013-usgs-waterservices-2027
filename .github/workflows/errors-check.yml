@@ -1,0 +1,83 @@
+name: errors-check
+# Installs the packages named on the /errors/ pages and prints the exact error texts.
+# The packages run here, on GitHub's machines, with no secret and no write access.
+# Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/errors-check.yml
+      - checks/**
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: 2.7.26, old_service: "no"}
+          - {version: 2.7.27, old_service: "no"}
+          - {version: 2.7.28, old_service: "yes"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+        with:
+          use-public-rspm: true
+      - name: Install dataRetrieval ${{ matrix.version }} from CRAN
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libudunits2-dev libgdal-dev libgeos-dev libproj-dev libcurl4-openssl-dev libxml2-dev libssl-dev > /dev/null
+          # The dependencies as ready-made packages, then the exact version from its source on CRAN.
+          Rscript -e 'install.packages("dataRetrieval", quiet = TRUE)'
+          file="dataRetrieval_$VERSION.tar.gz"
+          curl -sfLO "https://cran.r-project.org/src/contrib/$file" ||
+            curl -sfLO "https://cran.r-project.org/src/contrib/Archive/dataRetrieval/$file"
+          sha256sum "$file"
+          R CMD INSTALL "$file"
+          Rscript -e 'stopifnot(packageVersion("dataRetrieval") == Sys.getenv("VERSION")); print(packageVersion("dataRetrieval"))'
+      - name: Run the calls
+        run: |
+          date -u
+          Rscript checks/errors_check.R "$RUNNER_TEMP/r-${{ matrix.version }}.json" ${{ matrix.old_service }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: r-${{ matrix.version }}
+          path: ${{ runner.temp }}/r-${{ matrix.version }}.json
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: "1.5.0", spec: "dataretrieval==1.5.0", old_service: "no"}
+          - {name: "latest", spec: "dataretrieval", old_service: "no"}
+          - {name: "pinned", spec: "dataretrieval<=1.4.0", old_service: "yes"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install ${{ matrix.spec }}
+        env:
+          SPEC: ${{ matrix.spec }}
+        run: |
+          pip install --quiet --disable-pip-version-check "$SPEC"
+          pip show dataretrieval | head -2
+      - name: Run the imports
+        run: |
+          date -u
+          python checks/errors_check.py "$RUNNER_TEMP/python-${{ matrix.name }}.json" ${{ matrix.old_service }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-${{ matrix.name }}
+          path: ${{ runner.temp }}/python-${{ matrix.name }}.json
