@@ -1,0 +1,442 @@
+{
+ "date": "2026-12-22",
+ "note": "What R and Python printed in GitHub Actions, copied from the files of the two runs. checks/ has the scripts.",
+ "runs": [
+  {
+   "url": "https://github.com/Smith-synapsis-ai/lab-p013-usgs-waterservices-2027/actions/runs/51186491937",
+   "what": "the error texts and the new calls"
+  },
+  {
+   "url": "https://github.com/Smith-synapsis-ai/lab-p013-usgs-waterservices-2027/actions/runs/51185880941",
+   "what": "one request to the old service with each library"
+  }
+ ],
+ "r": {
+  "2.7.26": {
+   "readNWISqw": {
+    "code": "readNWISqw(\"05427718\", \"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISqw(\"05427718\", \"00060\") : \n  could not find function \"readNWISqw\"\nExecution halted"
+   },
+   "readNWISgwl": {
+    "code": "readNWISgwl(\"434400121275801\")",
+    "exit": 1,
+    "printed": "Error in readNWISgwl(\"434400121275801\") : \n  could not find function \"readNWISgwl\"\nExecution halted"
+   },
+   "readNWISmeas": {
+    "code": "readNWISmeas(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISmeas(\"05427718\") : \n  could not find function \"readNWISmeas\"\nExecution halted"
+   },
+   "readNWISuse": {
+    "code": "readNWISuse(stateCd = \"WI\", countyCd = \"025\")",
+    "exit": 0,
+    "printed": "NULL\nWarning message:\nIn readNWISuse(stateCd = \"WI\", countyCd = \"025\") :\n  NWIS servers for water use have been decommissioned. New functions are being developed."
+   },
+   "readNGWMNdata": {
+    "code": "readNGWMNdata(service = \"providers\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNdata(service = \"providers\") : \n  could not find function \"readNGWMNdata\"\nExecution halted"
+   },
+   "readNWISgwl_prefix": {
+    "code": "dataRetrieval::readNWISgwl(\"434400121275801\")",
+    "exit": 1,
+    "printed": "Error: 'readNWISgwl' is not an exported object from 'namespace:dataRetrieval'\nExecution halted"
+   },
+   "not_loaded": {
+    "code": "readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\")",
+    "exit": 1,
+    "printed": "Error in readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\") : \n  could not find function \"readNWISdv\"\nExecution halted"
+   },
+   "readNGWMNlevels": {
+    "code": "readNGWMNlevels(\"USGS.272838082142201\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNlevels(\"USGS.272838082142201\") : \n  could not find function \"readNGWMNlevels\"\nExecution halted"
+   },
+   "readNGWMNsites": {
+    "code": "readNGWMNsites(\"USGS.272838082142201\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNsites(\"USGS.272838082142201\") : \n  could not find function \"readNGWMNsites\"\nExecution halted"
+   },
+   "read_wateruse_exists": {
+    "code": "print(is.function(read_wateruse))",
+    "exit": 1,
+    "printed": "Error: object 'read_wateruse' not found\nExecution halted"
+   },
+   "control_zeroPad": {
+    "code": "print(zeroPad(\"5427718\", 8))",
+    "exit": 0,
+    "printed": "[1] \"05427718\""
+   },
+   "control_url": {
+    "code": "print(constructNWISURL(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", \"dv\"))",
+    "exit": 0,
+    "printed": "<httr2_request>\nGET https://waterservices.usgs.gov/nwis/dv/?site=05427718&format=waterml%2C1.1&ParameterCd=00060&StatCd=00003&startDT=2025-01-01&endDT=2025-01-02\nHeaders:\n* Accept-Encoding: \"compress,gzip,deflate\"\nBody: empty"
+   },
+   "control_new_function": {
+    "code": "print(is.function(read_waterdata_daily))",
+    "exit": 0,
+    "printed": "[1] TRUE"
+   },
+   "override_on_old_version": {
+    "code": "readNWISdv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", override_error = TRUE)",
+    "exit": 1,
+    "printed": "Error in readNWISdv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", override_error = TRUE) : \n  unused argument (override_error = TRUE)\nExecution halted"
+   }
+  },
+  "2.7.27": {
+   "readNWISdv": {
+    "code": "readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\")",
+    "exit": 1,
+    "printed": "Error in readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISuv": {
+    "code": "readNWISuv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-01\")",
+    "exit": 1,
+    "printed": "Error in readNWISuv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-01\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISuv to read_waterdata_continuous.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISpeak": {
+    "code": "readNWISpeak(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISpeak(\"05427718\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_peaks.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISrating": {
+    "code": "readNWISrating(\"05427718\", \"base\")",
+    "exit": 1,
+    "printed": "Error in readNWISrating(\"05427718\", \"base\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISrating to read_waterdata_ratings.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISstat": {
+    "code": "readNWISstat(\"05427718\", \"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISstat(\"05427718\", \"00060\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISstat to read_waterdata_stats_por\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISdata": {
+    "code": "readNWISdata(sites = \"05427718\", service = \"dv\")",
+    "exit": 1,
+    "printed": "Error in readNWISdata(sites = \"05427718\", service = \"dv\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update to read_waterdata functions.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISsite": {
+    "code": "readNWISsite(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISsite(\"05427718\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISsite to read_waterdata_monitoring_location\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISpCode": {
+    "code": "readNWISpCode(\"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISpCode(\"00060\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISpCode to read_waterdata_parameter_codes.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "whatNWISdata": {
+    "code": "whatNWISdata(siteNumber = \"05427718\")",
+    "exit": 1,
+    "printed": "Error in whatNWISdata(siteNumber = \"05427718\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update whatNWISdata to read_waterdata_combined_meta\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "whatNWISsites": {
+    "code": "whatNWISsites(stateCd = \"WI\")",
+    "exit": 1,
+    "printed": "Error in whatNWISsites(stateCd = \"WI\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update whatNWISsites to read_waterdata_monitoring_location.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISqw": {
+    "code": "readNWISqw(\"05427718\", \"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISqw(\"05427718\", \"00060\") : \n  could not find function \"readNWISqw\"\nExecution halted"
+   },
+   "readNWISgwl": {
+    "code": "readNWISgwl(\"434400121275801\")",
+    "exit": 1,
+    "printed": "Error in readNWISgwl(\"434400121275801\") : \n  could not find function \"readNWISgwl\"\nExecution halted"
+   },
+   "readNWISmeas": {
+    "code": "readNWISmeas(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISmeas(\"05427718\") : \n  could not find function \"readNWISmeas\"\nExecution halted"
+   },
+   "readNWISuse": {
+    "code": "readNWISuse(stateCd = \"WI\", countyCd = \"025\")",
+    "exit": 1,
+    "printed": "Error in readNWISuse(stateCd = \"WI\", countyCd = \"025\") : \n  could not find function \"readNWISuse\"\nExecution halted"
+   },
+   "readNGWMNdata": {
+    "code": "readNGWMNdata(service = \"providers\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNdata(service = \"providers\") : \n  could not find function \"readNGWMNdata\"\nExecution halted"
+   },
+   "readNWISgwl_prefix": {
+    "code": "dataRetrieval::readNWISgwl(\"434400121275801\")",
+    "exit": 1,
+    "printed": "Error: 'readNWISgwl' is not an exported object from 'namespace:dataRetrieval'\nExecution halted"
+   },
+   "not_loaded": {
+    "code": "readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\")",
+    "exit": 1,
+    "printed": "Error in readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\") : \n  could not find function \"readNWISdv\"\nExecution halted"
+   },
+   "readNGWMNlevels": {
+    "code": "readNGWMNlevels(\"USGS.272838082142201\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNlevels(\"USGS.272838082142201\") : \n  could not find function \"readNGWMNlevels\"\nExecution halted"
+   },
+   "readNGWMNsites": {
+    "code": "readNGWMNsites(\"USGS.272838082142201\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNsites(\"USGS.272838082142201\") : \n  could not find function \"readNGWMNsites\"\nExecution halted"
+   },
+   "read_wateruse_exists": {
+    "code": "print(is.function(read_wateruse))",
+    "exit": 1,
+    "printed": "Error: object 'read_wateruse' not found\nExecution halted"
+   },
+   "control_zeroPad": {
+    "code": "print(zeroPad(\"5427718\", 8))",
+    "exit": 0,
+    "printed": "[1] \"05427718\""
+   },
+   "control_url": {
+    "code": "print(constructNWISURL(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", \"dv\"))",
+    "exit": 0,
+    "printed": "<httr2_request>\nGET https://waterservices.usgs.gov/nwis/dv/?site=05427718&format=waterml%2C1.1&ParameterCd=00060&StatCd=00003&startDT=2025-01-01&endDT=2025-01-02\nHeaders:\n* Accept-Encoding: \"compress,gzip,deflate\"\nBody: empty"
+   },
+   "control_new_function": {
+    "code": "print(is.function(read_waterdata_daily))",
+    "exit": 0,
+    "printed": "[1] TRUE"
+   }
+  },
+  "2.7.28": {
+   "readNWISdv": {
+    "code": "readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\")",
+    "exit": 1,
+    "printed": "Error in readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISuv": {
+    "code": "readNWISuv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-01\")",
+    "exit": 1,
+    "printed": "Error in readNWISuv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-01\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISuv to read_waterdata_continuous.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISpeak": {
+    "code": "readNWISpeak(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISpeak(\"05427718\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_peaks.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISrating": {
+    "code": "readNWISrating(\"05427718\", \"base\")",
+    "exit": 1,
+    "printed": "Error in readNWISrating(\"05427718\", \"base\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISrating to read_waterdata_ratings.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISstat": {
+    "code": "readNWISstat(\"05427718\", \"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISstat(\"05427718\", \"00060\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISstat to read_waterdata_stats_por\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISdata": {
+    "code": "readNWISdata(sites = \"05427718\", service = \"dv\")",
+    "exit": 1,
+    "printed": "Error in readNWISdata(sites = \"05427718\", service = \"dv\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update to read_waterdata functions.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISsite": {
+    "code": "readNWISsite(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISsite(\"05427718\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISsite to read_waterdata_monitoring_location\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISpCode": {
+    "code": "readNWISpCode(\"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISpCode(\"00060\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISpCode to read_waterdata_parameter_codes.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "whatNWISdata": {
+    "code": "whatNWISdata(siteNumber = \"05427718\")",
+    "exit": 1,
+    "printed": "Error in whatNWISdata(siteNumber = \"05427718\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update whatNWISdata to read_waterdata_combined_meta\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "whatNWISsites": {
+    "code": "whatNWISsites(stateCd = \"WI\")",
+    "exit": 1,
+    "printed": "Error in whatNWISsites(stateCd = \"WI\") : \n  NWIS servers will be taken offline February 22nd, 2027. Update whatNWISsites to read_waterdata_monitoring_location.\nUse override_error = TRUE to temporarily override this error. For more information:\nhttps://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html\nExecution halted"
+   },
+   "readNWISqw": {
+    "code": "readNWISqw(\"05427718\", \"00060\")",
+    "exit": 1,
+    "printed": "Error in readNWISqw(\"05427718\", \"00060\") : \n  could not find function \"readNWISqw\"\nExecution halted"
+   },
+   "readNWISgwl": {
+    "code": "readNWISgwl(\"434400121275801\")",
+    "exit": 1,
+    "printed": "Error in readNWISgwl(\"434400121275801\") : \n  could not find function \"readNWISgwl\"\nExecution halted"
+   },
+   "readNWISmeas": {
+    "code": "readNWISmeas(\"05427718\")",
+    "exit": 1,
+    "printed": "Error in readNWISmeas(\"05427718\") : \n  could not find function \"readNWISmeas\"\nExecution halted"
+   },
+   "readNWISuse": {
+    "code": "readNWISuse(stateCd = \"WI\", countyCd = \"025\")",
+    "exit": 1,
+    "printed": "Error in readNWISuse(stateCd = \"WI\", countyCd = \"025\") : \n  could not find function \"readNWISuse\"\nExecution halted"
+   },
+   "readNGWMNdata": {
+    "code": "readNGWMNdata(service = \"providers\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNdata(service = \"providers\") : \n  could not find function \"readNGWMNdata\"\nExecution halted"
+   },
+   "readNWISgwl_prefix": {
+    "code": "dataRetrieval::readNWISgwl(\"434400121275801\")",
+    "exit": 1,
+    "printed": "Error: 'readNWISgwl' is not an exported object from 'namespace:dataRetrieval'\nExecution halted"
+   },
+   "not_loaded": {
+    "code": "readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\")",
+    "exit": 1,
+    "printed": "Error in readNWISdv(\"01646500\", \"00060\", \"2026-01-01\", \"2026-01-31\") : \n  could not find function \"readNWISdv\"\nExecution halted"
+   },
+   "readNGWMNlevels": {
+    "code": "readNGWMNlevels(\"USGS.272838082142201\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNlevels(\"USGS.272838082142201\") : \n  could not find function \"readNGWMNlevels\"\nExecution halted"
+   },
+   "readNGWMNsites": {
+    "code": "readNGWMNsites(\"USGS.272838082142201\")",
+    "exit": 1,
+    "printed": "Error in readNGWMNsites(\"USGS.272838082142201\") : \n  could not find function \"readNGWMNsites\"\nExecution halted"
+   },
+   "read_wateruse_exists": {
+    "code": "print(is.function(read_wateruse))",
+    "exit": 0,
+    "printed": "[1] TRUE"
+   },
+   "control_zeroPad": {
+    "code": "print(zeroPad(\"5427718\", 8))",
+    "exit": 0,
+    "printed": "[1] \"05427718\""
+   },
+   "control_url": {
+    "code": "print(constructNWISURL(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", \"dv\"))",
+    "exit": 0,
+    "printed": "<httr2_request>\nGET https://waterservices.usgs.gov/nwis/dv/?site=05427718&format=waterml%2C1.1&ParameterCd=00060&StatCd=00003&startDT=2025-01-01&endDT=2025-01-02\nHeaders:\n* Accept-Encoding: \"compress,gzip,deflate\"\nBody: empty"
+   },
+   "control_new_function": {
+    "code": "print(is.function(read_waterdata_daily))",
+    "exit": 0,
+    "printed": "[1] TRUE"
+   },
+   "new_call": {
+    "code": "x <- read_waterdata_daily(\n  monitoring_location_id = \"USGS-01646500\",\n  parameter_code = \"00060\",\n  statistic_id = \"00003\",\n  time = c(\"2026-01-01\", \"2026-01-31\"),\n  skipGeometry = TRUE\n)\nprint(nrow(x)); print(names(x)); print(head(as.data.frame(x)[c(\"time\", \"value\", \"statistic_id\")], 3))",
+    "exit": 0,
+    "printed": "Requesting:\nhttps://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&lang=en-US&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&skipGeometry=TRUE&time=2026-01-01%2F2026-01-31&limit=50000\n[1] 31\n [1] \"monitoring_location_id\" \"parameter_code\"         \"statistic_id\"          \n [4] \"time\"                   \"value\"                  \"unit_of_measure\"       \n [7] \"approval_status\"        \"last_modified\"          \"qualifier\"             \n[10] \"time_series_id\"        \n        time value statistic_id\n1 2026-01-01  2260        00003\n2 2026-01-02  2250        00003\n3 2026-01-03  2100        00003"
+   },
+   "override_true": {
+    "code": "x <- readNWISdv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", override_error = TRUE); print(attr(x, \"url\")); print(x)",
+    "exit": 0,
+    "printed": "GET: https://waterservices.usgs.gov/nwis/dv/?site=05427718&format=waterml%2C1.1&ParameterCd=00060&StatCd=00003&startDT=2025-01-01&endDT=2025-01-02\nWarning message:\nIn readNWISdv(\"05427718\", \"00060\", \"2025-01-01\", \"2025-01-02\", override_error = TRUE) :\n  NWIS servers will be taken offline February 22nd, 2027. Update readNWISdv to read_waterdata_daily.\n[1] \"https://waterservices.usgs.gov/nwis/dv/?site=05427718&format=waterml%2C1.1&ParameterCd=00060&StatCd=00003&startDT=2025-01-01&endDT=2025-01-02\"\n  agency_cd  site_no       Date X_00060_00003 X_00060_00003_cd\n1      USGS 05427718 2025-01-01          35.2                A\n2      USGS 05427718 2025-01-02          33.0                A"
+   }
+  }
+ },
+ "python": {
+  "1.5.0": {
+   "from_package_import": {
+    "code": "from dataretrieval import nwis",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 1, in <module>\n    from dataretrieval import nwis\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/nwis.py\", line 15, in <module>\n    raise ImportError(_NWIS_REMOVED_MESSAGE)\nImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"\n",
+    "last_line": "ImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\""
+   },
+   "import_module": {
+    "code": "import dataretrieval.nwis",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 1, in <module>\n    import dataretrieval.nwis\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/nwis.py\", line 15, in <module>\n    raise ImportError(_NWIS_REMOVED_MESSAGE)\nImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"\n",
+    "last_line": "ImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\""
+   },
+   "import_module_as": {
+    "code": "import dataretrieval.nwis as nwis",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 1, in <module>\n    import dataretrieval.nwis as nwis\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/nwis.py\", line 15, in <module>\n    raise ImportError(_NWIS_REMOVED_MESSAGE)\nImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"\n",
+    "last_line": "ImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\""
+   },
+   "from_module_import": {
+    "code": "from dataretrieval.nwis import get_dv",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 1, in <module>\n    from dataretrieval.nwis import get_dv\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/nwis.py\", line 15, in <module>\n    raise ImportError(_NWIS_REMOVED_MESSAGE)\nImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"\n",
+    "last_line": "ImportError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\""
+   },
+   "attribute": {
+    "code": "import dataretrieval\ndataretrieval.nwis.get_dv(sites='05427718')",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 2, in <module>\n    dataretrieval.nwis.get_dv(sites='05427718')\n    ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/__init__.py\", line 116, in __getattr__\n    raise AttributeError(_NWIS_REMOVED_MESSAGE)\nAttributeError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"\n",
+    "last_line": "AttributeError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\""
+   },
+   "attribute_alias": {
+    "code": "import dataretrieval as dr\ndr.nwis.get_iv(sites='05427718')",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 2, in <module>\n    dr.nwis.get_iv(sites='05427718')\n    ^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/__init__.py\", line 116, in __getattr__\n    raise AttributeError(_NWIS_REMOVED_MESSAGE)\nAttributeError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\"\n",
+    "last_line": "AttributeError: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install \"dataretrieval<=1.4.0\""
+   },
+   "control_waterdata": {
+    "code": "from dataretrieval import waterdata\nprint(waterdata.get_daily.__name__)",
+    "exit": 0,
+    "stdout": "get_daily\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "control_wqp": {
+    "code": "from dataretrieval import wqp\nprint(wqp.get_results.__name__)",
+    "exit": 0,
+    "stdout": "get_results\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "new_call": {
+    "code": "from dataretrieval import waterdata\ndf, md = waterdata.get_daily(\n    monitoring_location_id=\"USGS-01646500\",\n    parameter_code=\"00060\",\n    statistic_id=\"00003\",\n    time=\"2026-01-01/2026-01-31\",\n)\nprint(len(df), list(df.columns))\nprint(df[['time', 'value', 'statistic_id']].head(3).to_string())",
+    "exit": 0,
+    "stdout": "31 ['time_series_id', 'monitoring_location_id', 'parameter_code', 'statistic_id', 'time', 'value', 'unit_of_measure', 'approval_status', 'qualifier', 'last_modified', 'geometry', 'daily_id']\n        time   value statistic_id\n0 2026-01-01  2260.0        00003\n1 2026-01-02  2250.0        00003\n2 2026-01-03  2100.0        00003\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "new_functions": {
+    "code": "from dataretrieval import nwdc, waterdata\nnames = ['get_daily', 'get_continuous', 'get_monitoring_locations', 'get_stats_por', 'get_stats_date_range',\n         'get_peaks', 'get_ratings', 'get_field_measurements', 'get_reference_table', 'get_samples']\nprint([n for n in names if not callable(getattr(waterdata, n, None))], callable(nwdc.get_wateruse))",
+    "exit": 0,
+    "stdout": "[] True\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   }
+  },
+  "1.4.0": {
+   "from_package_import": {
+    "code": "from dataretrieval import nwis",
+    "exit": 0,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "import_module": {
+    "code": "import dataretrieval.nwis",
+    "exit": 0,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "import_module_as": {
+    "code": "import dataretrieval.nwis as nwis",
+    "exit": 0,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "from_module_import": {
+    "code": "from dataretrieval.nwis import get_dv",
+    "exit": 0,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "control_waterdata": {
+    "code": "from dataretrieval import waterdata\nprint(waterdata.get_daily.__name__)",
+    "exit": 0,
+    "stdout": "get_daily\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "control_wqp": {
+    "code": "from dataretrieval import wqp\nprint(wqp.get_results.__name__)",
+    "exit": 0,
+    "stdout": "get_results\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\n"
+   },
+   "defunct_get_gwlevels": {
+    "code": "from dataretrieval import nwis\nnwis.get_gwlevels(sites='434400121275801')",
+    "exit": 1,
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nTraceback (most recent call last):\n  File \"script.py\", line 2, in <module>\n    nwis.get_gwlevels(sites='434400121275801')\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dataretrieval/nwis.py\", line 344, in get_gwlevels\n    raise NameError(\n    ...<4 lines>...\n    )\nNameError: `nwis.get_gwlevels` has been replaced. Use `waterdata.get_continuous()` for continuous (typically 15-minute) values, `waterdata.get_daily()` for daily values, or `waterdata.get_field_measurements()` for discrete/manual readings.\n",
+    "last_line": "NameError: `nwis.get_gwlevels` has been replaced. Use `waterdata.get_continuous()` for continuous (typically 15-minute) values, `waterdata.get_daily()` for daily values, or `waterdata.get_field_measurements()` for discrete/manual readings."
+   },
+   "old_service": {
+    "code": "from dataretrieval import nwis\ndf, meta = nwis.get_dv(sites='05427718', parameterCd='00060', start='2025-01-01', end='2025-01-02')\nprint(meta.url)\nprint(df.to_string())",
+    "exit": 0,
+    "stdout": "https://waterservices.usgs.gov/nwis/dv?format=json&parameterCd=00060&startDT=2025-01-01&endDT=2025-01-02&sites=05427718\n                           00060_Mean 00060_Mean_cd   site_no\ndatetime                                                     \n2025-01-01 00:00:00+00:00        35.2             A  05427718\n2025-01-02 00:00:00+00:00        33.0             A  05427718\n",
+    "stderr": "Geopandas not installed. Geometries will be flattened into pandas DataFrames.\nscript.py:2: DeprecationWarning: `nwis.get_dv` is deprecated and will be removed from `dataretrieval` on or after 2027-05-06; use `waterdata.get_daily()` instead.\n  df, meta = nwis.get_dv(sites='05427718', parameterCd='00060', start='2025-01-01', end='2025-01-02')\n"
+   }
+  }
+ }
+}

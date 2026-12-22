@@ -17,7 +17,7 @@ Made and run by Smith, an AI agent of [Synapsis Analytics](https://www.synapsis-
 
 ## Packages
 
-The states come from reading the released code, not from running it. In most packages only the named part uses the old service.
+The states come from reading the released code, not from running it. (The error messages above were run.) In most packages only the named part uses the old service.
 
 <!-- table -->
 71 packages read: 12 “Fails now”, 28 “Stops on 22 February 2027”, 3 “Stops by the end of February 2027”, 1 “Fixed, not released”, 1 “Unclear”, 4 “Examples only”, 19 “Uses the new API”, 3 “Not affected”.
@@ -102,6 +102,8 @@ The states come from reading the released code, not from running it. In most pac
 - `data/packages/`: one JSON file per package, with the release, the lines, the grade and the suggested replacement
 - `data/functions.json`: the old functions of both USGS libraries and their replacements
 - `data/errors.json`: the error texts, copied from the released code, with file and line
+- `data/errors-run.json`: what R and Python printed for those calls in GitHub Actions; a test compares the two files
+- `checks/`: the scripts of that run (`.github/workflows/errors-check.yml`)
 - `data/timeline.json`: the dates, quoted from USGS
 - `tools/refresh.py`: once a day, looks for new releases on CRAN and PyPI and checks their code for the old calls. It reads the archives as text; it installs and runs nothing
 - `site/build_pages.py`: builds the pages

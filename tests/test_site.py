@@ -190,3 +190,55 @@ def test_error_pages_are_linked(site):
         assert f"{b.BASE}{p}</loc>" in (out / "sitemap.xml").read_text() and p in (ROOT / "README.md").read_text()
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', (out / p / "index.html").read_text(), re.S)[1])
         assert ld["@type"] == "TechArticle" and ld["url"] == b.BASE + p
+
+
+def test_error_texts_are_what_the_run_printed():
+    """data/errors-run.json has the output of R and Python in GitHub Actions. Our texts must be the same, letter for letter."""
+    e, run = (json.loads((ROOT / f"data/{f}.json").read_text()) for f in ("errors", "errors-run"))
+    head = lambda c: f"Error in {c['code']} : \n  "      # noqa: E731
+    for v in e["r_stop"]["versions"]:
+        for m in e["r_stop"]["messages"]:
+            c = run["r"][v][m["function"]]
+            assert c["exit"] == 1 and c["printed"] == head(c) + m["text"] + "\nExecution halted", (v, m["function"])
+    for x in e["r_removed"]:
+        c = run["r"][x["gone"] if x["function"] == "readNWISuse" else "2.7.26"][x["function"]]
+        assert c["printed"] == head(c) + f'could not find function "{x["function"]}"\nExecution halted', x["function"]
+    assert run["r"]["2.7.26"]["readNWISuse"]["exit"] == 0 and "decommissioned" in run["r"]["2.7.26"]["readNWISuse"]["printed"]
+    names = {"from dataretrieval import nwis": "from_package_import", "import dataretrieval.nwis as nwis": "import_module_as",
+             "from dataretrieval.nwis import get_dv": "from_module_import", "import dataretrieval\ndataretrieval.nwis.get_dv(...)": "attribute"}
+    for x in e["python"]["raised"]:
+        assert run["python"]["1.5.0"][names[x["code"]]]["last_line"] == f"{x['type']}: {e['python']['text']}", x["code"]
+    for v in ("2.7.26", "2.7.27", "2.7.28"):      # positive control: the other functions of the same install work
+        assert all(c["exit"] == 0 for n, c in run["r"][v].items() if n.startswith("control_"))
+
+
+def test_error_pages_say_what_the_run_showed(site):
+    out, _ = site
+    run = json.loads((ROOT / "data/errors-run.json").read_text())
+    r, gone, py = (shown((out / p / "index.html").read_text()) for p in b.ERROR_PAGES)
+    for p in b.ERROR_PAGES:
+        text = (out / p / "index.html").read_text()
+        assert run["runs"][0]["url"] in text and "data/errors-run.json" in text and "in GitHub Actions on 22 December 2026" in shown(text), p
+        assert "not run" not in shown(text), p
+    # R prints the whole call, then a line break: not "Error in readNWISdv(...) :"
+    assert 'Error in readNWISdv("01646500", "00060", "2026-01-01", "2026-01-31") : \n  NWIS servers will be taken offline' in r
+    assert "readNWISdv(...)" not in r and "Execution halted" not in r + gone
+    assert "the first line of the text as a warning" in r and "the same text as a warning" not in r
+    w = run["r"]["2.7.28"]["override_true"]
+    assert w["exit"] == 0 and "Update readNWISdv to read_waterdata_daily." in w["printed"] and "Use override_error" not in w["printed"] and "waterservices.usgs.gov" in w["printed"]
+    assert "unused argument (override_error = TRUE)" in r and "unused argument (override_error = TRUE)" in run["r"]["2.7.26"]["override_on_old_version"]["printed"]
+    assert "In 2.7.26 readNWISdv() stops at it" in r and "worked on Linux" in r
+    assert "The other new functions were read, not run." in shown((out / "functions/index.html").read_text())
+    assert "plan of USGS, not a test" in r and "nwis.waterservices.usgs.gov" in r
+    # The new calls on the pages are the ones that ran.
+    new = run["r"]["2.7.28"]["new_call"]
+    assert new["code"].split("\nprint(")[0].removeprefix("x <- ") in r and "\n[1] 31\n" in new["printed"]
+    new = run["python"]["1.5.0"]["new_call"]
+    assert new["code"].split("\nprint(")[0] in py and new["stdout"].startswith("31 [")
+    assert run["python"]["1.4.0"]["old_service"]["exit"] == 0 and "nwis.get_dv() returned daily values" in py
+    # read_wateruse came one release after readNWISuse went.
+    assert run["r"]["2.7.27"]["read_wateruse_exists"]["exit"] == 1 and run["r"]["2.7.28"]["read_wateruse_exists"]["exit"] == 0
+    assert "You need dataRetrieval 2.7.28 (19 December 2026) or newer" in gone and "read_wateruse is new in 2.7.28" in shown((out / "functions/index.html").read_text())
+    for f in ("readNGWMNdata", "readNGWMNlevels", "readNGWMNsites"):
+        assert f in gone and all(f'could not find function "{f}"' in run["r"][v][f]["printed"] for v in ("2.7.26", "2.7.28"))
+    assert "They are gone since 2.7.26 (11 September 2026)" in gone

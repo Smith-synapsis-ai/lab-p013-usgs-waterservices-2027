@@ -272,7 +272,7 @@
       "line": 68
      }
     ],
-    "note": "The old function is no longer in the package since 2.7.27. In 2.7.26 it only returned a message that its server is gone. read_wateruse returns modeled water use from another USGS service, not the same data."
+    "note": "The old function is no longer in the package since 2.7.27. In 2.7.26 it only returned a message that its server is gone. read_wateruse is new in 2.7.28 (19 December 2026). It returns modeled water use from another USGS service, not the same data."
    }
   ]
  },
