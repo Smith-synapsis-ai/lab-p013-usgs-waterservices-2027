@@ -34,7 +34,14 @@
   "state": "same"
  },
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "0.14.2",
+  "date": "2026-12-23",
+  "source_url": "https://files.pythonhosted.org/packages/9e/ed/6a58ee82ddbc7c9a17bbd2a03f19a3dbf20f308871597d2997b39c896682/fetchez-0.14.2.tar.gz",
+  "seen": "2026-12-23",
+  "old_calls": 2,
+  "state": "still"
+ },
  "moved_in": null,
  "old_calls": 2,
  "new_calls": 0

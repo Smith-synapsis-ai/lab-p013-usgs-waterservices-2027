@@ -35,7 +35,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "2.7.29",
+  "date": "2026-12-23",
+  "source_url": "https://cran.r-project.org/src/contrib/dataRetrieval_2.7.29.tar.gz",
+  "seen": "2026-12-23",
+  "old_calls": 10,
+  "state": "still"
+ },
  "moved_in": null,
  "old_calls": 10,
  "new_calls": 14
