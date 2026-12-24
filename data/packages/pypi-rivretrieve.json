@@ -29,7 +29,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "0.3.2",
+  "date": "2026-12-23",
+  "source_url": "https://files.pythonhosted.org/packages/5e/bf/163af825546aeb7cb1d34d1bc86293905ee3c0661e0185bfa77de7b6c41a/rivretrieve-0.3.2.tar.gz",
+  "seen": "2026-12-24",
+  "old_calls": 5,
+  "state": "still"
+ },
  "moved_in": null,
  "old_calls": 5,
  "new_calls": 16

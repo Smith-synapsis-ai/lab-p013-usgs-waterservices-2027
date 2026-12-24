@@ -40,7 +40,14 @@
   "state": "same"
  },
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "1.2.0",
+  "date": "2026-12-24",
+  "source_url": "https://files.pythonhosted.org/packages/0d/77/cf40451eb5b4fa17e70267075dddeebf0dae6a153b5fd32abf46ad164bcf/pinneapple-1.2.0.tar.gz",
+  "seen": "2026-12-24",
+  "old_calls": 3,
+  "state": "still"
+ },
  "moved_in": null,
  "old_calls": 3,
  "new_calls": 0
