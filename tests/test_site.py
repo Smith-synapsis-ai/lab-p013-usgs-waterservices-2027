@@ -67,7 +67,8 @@ def test_package_pages(site):
 
 def test_new_releases_are_shown():
     data = b.load()
-    r = next(r for r in data["packages"] if b.state(r) == "shutdown")
+    r = next(r for r in data["packages"] if b.state({**r, "moved_in": None}) == "shutdown")
+    r["moved_in"] = None      # the daily script may have found a move already
     r["latest"] = {"version": "9.<9", "date": "2027-01-05", "source_url": "", "seen": "2027-01-06", "old_calls": 2, "state": "still"}
     text = b.package_page(data, r)
     assert "still finds old calls" in text and "9.&lt;9" in text and "9.<9" not in text
@@ -108,9 +109,14 @@ def test_wrong_phrases_do_not_come_back(site):
         for phrase in WRONG_PHRASES:
             assert phrase not in text, (name, phrase)
     assert "until 22 February 2027" not in texts["packages/pypi-pygwretrieval/"] and "Only the fallback ends" in texts["packages/pypi-pygwretrieval/"]
-    assert "waits at most 30" not in texts["packages/pypi-mhkit/"] and "By default this code waits 30 seconds" in texts["packages/pypi-mhkit/"]
+    # The daily script can find that a package moved, and its page then drops the part about slow answers.
+    # So the words of that part are read on the page as it is before a move.
+    data = b.load()
+    before = {f"packages/{r['slug']}/": b.package_page(data, {**r, "moved_in": None}) for r in data["packages"]}
+    assert "waits at most 30" not in texts["packages/pypi-mhkit/"] and "By default this code waits 30 seconds" in before["packages/pypi-mhkit/"]
+    assert "waits at most 30" not in before["packages/pypi-mhkit/"]
     assert "default branch" not in texts["packages/cran-nhdplustools/"] and "branch nhdplusTools-1.5" in texts["packages/cran-nhdplustools/"]
-    assert "R waits its default of 60 seconds" in texts["packages/cran-nhdplustools/"] and "1 February 2027" in texts["packages/cran-nhdplustools/"]
+    assert "R waits its default of 60 seconds" in before["packages/cran-nhdplustools/"] and "1 February 2027" in before["packages/cran-nhdplustools/"]
 
 
 def test_see_also_stays_in_the_same_language(site):
