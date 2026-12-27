@@ -53,10 +53,10 @@
  },
  "watch": [],
  "latest": {
-  "version": "0.11.0",
-  "date": "2026-12-25",
-  "source_url": "https://files.pythonhosted.org/packages/59/64/946bf53596725d315db8b3496a9190238b0970b32c05341731b1f4541839/symfluence-0.11.0.tar.gz",
-  "seen": "2026-12-25",
+  "version": "0.11.1",
+  "date": "2026-12-27",
+  "source_url": "https://files.pythonhosted.org/packages/f5/6e/b100d6a3cbe5ed7125f735bca0052851c1952b936fe08426976f9f841d45/symfluence-0.11.1.tar.gz",
+  "seen": "2026-12-27",
   "old_calls": 7,
   "state": "still"
  },
