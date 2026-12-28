@@ -35,10 +35,10 @@
  },
  "watch": [],
  "latest": {
-  "version": "0.14.3",
-  "date": "2026-12-26",
-  "source_url": "https://files.pythonhosted.org/packages/87/30/5764bf4f491705b4f0c162471e0070a54bdef6a77a390535e314e06d5438/fetchez-0.14.3.tar.gz",
-  "seen": "2026-12-27",
+  "version": "0.14.4",
+  "date": "2026-12-28",
+  "source_url": "https://files.pythonhosted.org/packages/d8/15/c7eb8237f619d7ff9ef4e35bfee20dd330d2d7d9aae4405c80b3da769377/fetchez-0.14.4.tar.gz",
+  "seen": "2026-12-28",
   "old_calls": 2,
   "state": "still"
  },
