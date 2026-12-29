@@ -29,7 +29,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "1.8.0",
+  "date": "2026-12-29",
+  "source_url": "https://files.pythonhosted.org/packages/70/ec/ba83992dfb8be4f29e2e0cc4cb09a15478104bec49787a2f115442247775/aquascope-1.8.0.tar.gz",
+  "seen": "2026-12-29",
+  "old_calls": 0,
+  "state": "moved"
+ },
  "moved_in": null,
  "old_calls": 0,
  "new_calls": 3

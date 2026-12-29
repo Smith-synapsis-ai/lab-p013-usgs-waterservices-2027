@@ -29,7 +29,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "0.34.1",
+  "date": "2026-12-29",
+  "source_url": "https://files.pythonhosted.org/packages/ab/0b/aa85aa170f1d8e001db7efbcb4db2e71285b075478036ddc5c8f45ce9546/flowfreq-0.34.1.tar.gz",
+  "seen": "2026-12-29",
+  "old_calls": 7,
+  "state": "still"
+ },
  "moved_in": null,
  "old_calls": 7,
  "new_calls": 6
