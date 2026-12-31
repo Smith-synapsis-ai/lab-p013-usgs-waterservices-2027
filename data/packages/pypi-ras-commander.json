@@ -29,7 +29,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "0.129.0",
+  "date": "2026-12-30",
+  "source_url": "https://files.pythonhosted.org/packages/69/fa/06641f38943b166ce6e9565ac99b45d0ec90f09362bc95411320c3bf9612/ras_commander-0.129.0.tar.gz",
+  "seen": "2026-12-31",
+  "old_calls": 0,
+  "state": "moved"
+ },
  "moved_in": null,
  "old_calls": 0,
  "new_calls": 26
