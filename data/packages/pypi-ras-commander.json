@@ -30,10 +30,10 @@
  "dev": null,
  "watch": [],
  "latest": {
-  "version": "0.129.0",
-  "date": "2026-12-30",
-  "source_url": "https://files.pythonhosted.org/packages/69/fa/06641f38943b166ce6e9565ac99b45d0ec90f09362bc95411320c3bf9612/ras_commander-0.129.0.tar.gz",
-  "seen": "2026-12-31",
+  "version": "0.130.0",
+  "date": "2026-12-31",
+  "source_url": "https://files.pythonhosted.org/packages/5d/07/7db5f3fac433ac3b0bf71d1e76442e799569bc0fdd14aede5da5386c8609/ras_commander-0.130.0.tar.gz",
+  "seen": "2027-01-01",
   "old_calls": 0,
   "state": "moved"
  },
