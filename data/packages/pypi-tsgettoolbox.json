@@ -29,7 +29,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "27.2.0",
+  "date": "2027-01-02",
+  "source_url": "https://files.pythonhosted.org/packages/2e/91/80fbee67f9db42b0d57652e1edfcf38b9e30caf33ef9a8d4e9e4aca5ca48/tsgettoolbox-27.2.0.tar.gz",
+  "seen": "2027-01-02",
+  "old_calls": 3,
+  "state": "still"
+ },
  "moved_in": null,
  "old_calls": 3,
  "new_calls": 3

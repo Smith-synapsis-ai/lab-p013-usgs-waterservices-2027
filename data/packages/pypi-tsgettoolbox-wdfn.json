@@ -29,7 +29,14 @@
  "links": [],
  "dev": null,
  "watch": [],
- "latest": null,
+ "latest": {
+  "version": "27.2.0",
+  "date": "2027-01-02",
+  "source_url": "https://files.pythonhosted.org/packages/a0/cc/06490b5aa452dcd68e4e03fa98b55a0162a0783b714e8d5c1b1b6115d627/tsgettoolbox_wdfn-27.2.0.tar.gz",
+  "seen": "2027-01-02",
+  "old_calls": 0,
+  "state": "moved"
+ },
  "moved_in": null,
  "old_calls": 0,
  "new_calls": 6

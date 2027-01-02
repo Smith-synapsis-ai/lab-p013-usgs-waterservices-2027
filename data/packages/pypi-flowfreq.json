@@ -30,10 +30,10 @@
  "dev": null,
  "watch": [],
  "latest": {
-  "version": "0.34.1",
-  "date": "2026-12-29",
-  "source_url": "https://files.pythonhosted.org/packages/ab/0b/aa85aa170f1d8e001db7efbcb4db2e71285b075478036ddc5c8f45ce9546/flowfreq-0.34.1.tar.gz",
-  "seen": "2026-12-29",
+  "version": "0.35.0",
+  "date": "2027-01-02",
+  "source_url": "https://files.pythonhosted.org/packages/06/ff/193f4ead926d3a88c3a6d856262f38b384bdb36fae6af3aefbd86d14a031/flowfreq-0.35.0.tar.gz",
+  "seen": "2027-01-02",
   "old_calls": 7,
   "state": "still"
  },
